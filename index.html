@@ -778,6 +778,32 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     .week[data-week="bottom"] .week-thumb { clip-path: polygon(.55rem 0, 100% 0, 100% 100%, 0 100%); }
     .week button { border-radius: .45rem; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
     @media (max-width: 480px) { .week .wk { display: none; } }
+    /* ===== Полировка интерфейса: плотность и удобство, темы не затронуты ===== */
+    button, [role="button"], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    /* Кнопка «Скачать приложение»: тоньше и спокойнее, не спорит с расписанием */
+    .download-app-trigger { margin-top: .6rem; padding: 9px 14px; border-radius: 14px; font-size: .86rem; font-weight: 700;
+      box-shadow: none; background: rgb(var(--accent) / .09); border-color: rgb(var(--accent) / .26); }
+    .download-app-trigger svg { width: 18px; height: 18px; }
+    /* Преподаватель и аудитория чаще помещаются в одну строку, карточки пар ниже */
+    .chip { padding: .2rem .5rem; font-size: .74rem; gap: .3rem; }
+    .meta { gap: .3rem; margin-top: .55rem; }
+    .pair-card { padding: .75rem .9rem .8rem 1.05rem; }
+    @media (max-width: 599px) {
+      .app { gap: .6rem; }
+      .main { gap: .75rem; }
+      .hero { padding: .8rem .95rem; gap: .8rem; }
+      .hero-ico { width: 2.4rem; height: 2.4rem; }
+    }
+    /* Настройки: темы в три колонки, меньше прокрутки */
+    .theme-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .theme-card { padding: .35rem .35rem .5rem; gap: .3rem; }
+    .theme-preview { height: 2.9rem; border-radius: .6rem; }
+    /* «Как в системе» — широкая плитка в первой строке, дальше ровные тройки */
+    .theme-card[data-theme-id="auto"] { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: .75rem; padding: .4rem .7rem .4rem .4rem; }
+    .theme-card[data-theme-id="auto"] .theme-preview { flex: 0 0 34%; }
+    /* Подпись внизу не рвёт ссылку на две строки */
+    .foot { text-wrap: balance; }
+    .foot a { white-space: nowrap; }
   </style>
 </head>
 <body>
