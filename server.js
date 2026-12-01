@@ -187,8 +187,84 @@ app.post('/api/parse', async (req, res) => {
 app.all('/api/replacements', replacements);
 app.all('/api/site-notice', siteNotice);
 
-// Статические файлы
-app.use(express.static(__dirname));
+// Серверный код и служебные файлы не отдаём как статику
+const HIDDEN_PATH = /^\/(server\.js|package(-lock)?\.json|node_modules(\/|$)|api\/)/i;
+app.use((req, res, next) => {
+  if (HIDDEN_PATH.test(req.path)) return res.sendStatus(404);
+  next();
+});
+
+// Сжатие текстовых файлов (HTML, JS, CSS, JSON) без внешних зависимостей: сжимаем один раз и кэшируем в памяти
+const zlib = require('node:zlib');
+const fs = require('node:fs');
+const path = require('node:path');
+const COMPRESSIBLE = new Map([
+  ['.html', 'text/html; charset=utf-8'],
+  ['.js', 'application/javascript; charset=utf-8'],
+  ['.css', 'text/css; charset=utf-8'],
+  ['.json', 'application/json; charset=utf-8'],
+  ['.webmanifest', 'application/manifest+json; charset=utf-8'],
+  ['.svg', 'image/svg+xml']
+]);
+const compressedCache = new Map();
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const accept = String(req.headers['accept-encoding'] || '');
+  const useBr = /\bbr\b/.test(accept);
+  if (!useBr && !/\bgzip\b/.test(accept)) return next();
+
+  let rel;
+  try { rel = decodeURIComponent(req.path); } catch (e) { return next(); }
+  if (rel.endsWith('/')) rel += 'index.html';
+  const type = COMPRESSIBLE.get(path.extname(rel).toLowerCase());
+  if (!type) return next();
+
+  const file = path.join(__dirname, rel);
+  if (!file.startsWith(__dirname + path.sep)) return next();
+
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return next();
+    const enc = useBr ? 'br' : 'gzip';
+    const key = file + '|' + enc;
+    const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '-' + enc + '"';
+    res.setHeader('Vary', 'Accept-Encoding');
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', 'public, max-age=0');
+    res.setHeader('Content-Type', type);
+    if (req.headers['if-none-match'] === etag) return res.sendStatus(304);
+
+    const send = (buf) => {
+      res.setHeader('Content-Encoding', enc);
+      res.setHeader('Content-Length', buf.length);
+      res.end(req.method === 'HEAD' ? undefined : buf);
+    };
+    const hit = compressedCache.get(key);
+    if (hit && hit.etag === etag) return send(hit.buf);
+
+    fs.readFile(file, (readErr, data) => {
+      if (readErr) return next();
+      const done = (zErr, buf) => {
+        if (zErr) return next();
+        compressedCache.set(key, { etag, buf });
+        send(buf);
+      };
+      if (useBr) {
+        zlib.brotliCompress(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: data.length } }, done);
+      } else {
+        zlib.gzip(data, { level: 9 }, done);
+      }
+    });
+  });
+});
+
+// Статические файлы: картинки и шрифты можно кэшировать на сутки, остальное проверяется при каждом запросе
+app.use(express.static(__dirname, {
+  dotfiles: 'ignore', // по умолчанию express отдаёт файлы внутри папок с точкой (.git/config), поэтому запрещаем явно
+  setHeaders(res, filePath) {
+    if (/\.(webp|png|jpe?g|woff2?)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=86400');
+  }
+}));
 
 // Неизвестные API
 app.use('/api', (req, res) => {
