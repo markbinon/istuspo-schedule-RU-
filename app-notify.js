@@ -212,6 +212,16 @@
 
   // Вызывается при смене группы и при выключении уведомлений (проверка замен в этот момент не нужна).
   window.replNotifySync = function (groupId, enabled) { syncRunner(groupId, enabled, loadSeen()); };
+  // Проверка из настроек: запрашивает разрешение (если нужно) и сразу показывает тестовое уведомление.
+  // Возвращает Promise: 'sent', 'denied' или 'unsupported'.
+  window.replNotifyTest = function () {
+    if (!supported()) return Promise.resolve('unsupported');
+    return enable().then(function (ok) {
+      if (!ok) return 'denied';
+      show('Тестовое уведомление', 'Уведомления работают: сюда придут новые замены вашей группы.', 'repl-test');
+      return 'sent';
+    });
+  };
   window.replNotify = check;
   window.replNotifyEnable = enable;
   window.replNotifySupported = supported;

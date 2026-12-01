@@ -478,6 +478,7 @@
     .btn:active { transform: scale(.98); }
     .btn-primary { color: #fff; border-color: transparent; background: linear-gradient(135deg, rgb(var(--strong)), rgb(var(--accent2))); box-shadow: 0 10px 22px -10px rgb(var(--strong) / .85); }
     .btn-ghost { color: rgb(var(--text) / .65); }
+    .btn[hidden] { display: none; }
     @media (hover: hover) { .btn:not(.btn-primary):hover { background: rgb(var(--text) / .12); } }
 
     /* Выбор группы */
@@ -917,6 +918,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
             <div class="row-text"><div class="row-title">Уведомлять о заменах</div><p class="row-desc">Сообщение, когда для вашей группы опубликованы или изменены замены. Приходит, пока приложение открыто, и при его открытии.</p></div>
             <button id="notify-switch" type="button" role="switch" aria-checked="false" aria-label="Уведомлять о заменах" data-setting="notify" class="switch"><span class="switch-knob"></span></button>
           </div>
+          <button id="notify-test" type="button" class="btn" hidden>Отправить тестовое уведомление</button>
         </div>
       </section>
 
@@ -4058,6 +4060,7 @@ const SCHEDULE_KSK_24_3 = {
       if (meta) meta.setAttribute('content', t.bg);
       document.querySelectorAll('.theme-card').forEach((c) => c.setAttribute('aria-pressed', c.dataset.themeId === settings.theme ? 'true' : 'false'));
       document.querySelectorAll('.switch[data-setting]').forEach((sw) => sw.setAttribute('aria-checked', settings[sw.dataset.setting] ? 'true' : 'false'));
+      const notifyTest = $('notify-test'); if (notifyTest) notifyTest.hidden = !settings.notify;
       document.querySelectorAll('#fs-seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === settings.fontSize ? 'true' : 'false'));
       document.querySelectorAll('#ff-seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === settings.fontFamily ? 'true' : 'false'));
     }
@@ -4133,6 +4136,16 @@ const SCHEDULE_KSK_24_3 = {
             if (!ok) { settings.notify = false; saveSettings(); applySettings(); return; }
             try { if (window.replNotify) window.replNotify(REPL, currentGroupId, true, true); } catch (e) {}
           });
+        });
+      }
+      const notifyTest = $('notify-test');
+      if (notifyTest) {
+        notifyTest.addEventListener('click', () => {
+          const label = notifyTest.textContent;
+          const done = (text) => { notifyTest.textContent = text; setTimeout(() => { notifyTest.textContent = label; }, 2500); };
+          Promise.resolve(window.replNotifyTest ? window.replNotifyTest() : 'unsupported').then((r) => {
+            done(r === 'sent' ? 'Отправлено, проверьте шторку' : r === 'denied' ? 'Нет разрешения на уведомления' : 'Не поддерживается на этом устройстве');
+          }).catch(() => done('Не удалось отправить'));
         });
       }
       document.querySelectorAll('#fs-seg button').forEach((b) => b.addEventListener('click', () => { settings.fontSize = b.dataset.value; saveSettings(); applySettings(); }));
