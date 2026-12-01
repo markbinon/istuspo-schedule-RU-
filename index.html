@@ -361,7 +361,7 @@
        Таймлайн пар
        ===================================================== */
     .timeline { display: flex; flex-direction: column; }
-    .timeline.anim .pair, .timeline.anim .gap-row, .timeline.anim .empty { animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+    .timeline.anim .pair, .timeline.anim .gap-row, .timeline.anim .empty { animation: rise .65s var(--ease) backwards; animation-delay: calc(min(var(--i, 0), 6) * 45ms); }
     @keyframes rise { from { opacity: 0; transform: translate3d(var(--dx, 0px), 14px, 0); } to { opacity: 1; transform: none; } }
 
     .pair { --st: var(--accent); display: grid; grid-template-columns: 3.4rem .9rem minmax(0, 1fr); column-gap: .45rem; padding-bottom: .7rem; position: relative; }
@@ -772,7 +772,9 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     .pair-num { letter-spacing: .2em; }
     .pair-name { font-weight: 800; }
     .week, .days { border-radius: .6rem; }
-    .week-thumb { border-radius: .45rem; clip-path: polygon(0 0, 100% 0, calc(100% - .55rem) 100%, 0 100%); transition: transform .55s var(--ease), clip-path .55s var(--ease); }
+    .week-thumb { border-radius: .45rem; clip-path: polygon(0 0, 100% 0, calc(100% - .55rem) 100%, 0 100%); will-change: transform, clip-path;
+      transition: transform .5s cubic-bezier(.45, .05, .15, 1), clip-path .5s cubic-bezier(.45, .05, .15, 1); }
+    .week button { transition: color .3s ease .1s, transform .2s var(--ease); }
     /* Нижняя неделя: косой срез с левой стороны, параллельно срезу верхней, правый край прямой */
     .week[data-week="bottom"] .week-thumb { clip-path: polygon(.55rem 0, 100% 0, 100% 100%, 0 100%); }
     .week button { border-radius: .45rem; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
@@ -793,6 +795,16 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       .hero { padding: .8rem .95rem; gap: .8rem; }
       .hero-ico { width: 2.4rem; height: 2.4rem; }
     }
+    /* Смена недели: даты и подписи дней мягко проявляются слева направо */
+    @keyframes day-swap { from { opacity: .2; transform: translate3d(0, 5px, 0); } to { opacity: 1; transform: none; } }
+    #days-nav.week-swap .day-date, #days-nav.week-swap .day-sub { animation: day-swap .4s cubic-bezier(.2, .8, .2, 1) backwards; }
+    #days-nav.week-swap .day:nth-child(2) :is(.day-date, .day-sub) { animation-delay: 35ms; }
+    #days-nav.week-swap .day:nth-child(3) :is(.day-date, .day-sub) { animation-delay: 70ms; }
+    #days-nav.week-swap .day:nth-child(4) :is(.day-date, .day-sub) { animation-delay: 105ms; }
+    #days-nav.week-swap .day:nth-child(5) :is(.day-date, .day-sub) { animation-delay: 140ms; }
+    #days-nav.week-swap .day:nth-child(6) :is(.day-date, .day-sub) { animation-delay: 175ms; }
+    html[data-motion="off"] #days-nav.week-swap *, html[data-reduced="1"] #days-nav.week-swap * { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { #days-nav.week-swap * { animation: none !important; } .week-thumb { transition-duration: .01s; } }
     /* Настройки: темы в три колонки, меньше прокрутки */
     .theme-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
     .theme-card { padding: .35rem .35rem .5rem; gap: .3rem; }
@@ -4029,7 +4041,13 @@ const SCHEDULE_KSK_24_3 = {
       currentWeek = week; currentDay = day;
       syncWeekUI(); updateDays(); renderSchedule(moved, dir);
     }
-    function setWeek(week) { goTo(week, currentDay, 0); }
+    function setWeek(week) {
+      if (week === currentWeek) return goTo(week, currentDay, 0);
+      // Содержимое выезжает с той стороны, куда уехал ползунок недели
+      goTo(week, currentDay, week === 'bottom' ? 1 : -1);
+      const nav = $('days-nav');
+      nav.classList.remove('week-swap'); void nav.offsetWidth; nav.classList.add('week-swap');
+    }
     function setDay(day) { goTo(currentWeek, day, Math.sign(days.indexOf(day) - days.indexOf(currentDay))); }
     function stepDay(dir) {
       let i = days.indexOf(currentDay) + dir, w = currentWeek;
