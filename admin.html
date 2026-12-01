@@ -180,7 +180,6 @@ function toast(text, undoFn){
 function hideToast(){ $('toast').classList.remove('show'); }
 function say(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
 
-/* ---------- API ---------- */
 async function readApiResponse(response){
   const raw = await response.text();
   let data;
@@ -241,7 +240,6 @@ async function parseWithRetry(payload, fileName){
       headers:headers()
     }, fileName);
     if (job.state === 'done'){
-      // Ошибка Gemini — конечный результат, а не повод загрузить фото ещё 6 раз.
       if (job.resultStatus !== 200){
         throw new Error(job.result?.error || `Ошибка распознавания HTTP ${job.resultStatus}`);
       }
@@ -262,7 +260,7 @@ async function shrink(file){
   return c.toDataURL('image/jpeg', 0.76).split(',')[1];
 }
 
-/* ---------- files ---------- */
+  
 function renderFiles(){
   $('files').innerHTML = state.files.map((f,i) => `
     <div class="file"><span>${esc(f.file.name)}</span>
@@ -282,7 +280,6 @@ $('file').onchange = () => { addFiles(Array.from($('file').files||[])); $('file'
 $('drop').addEventListener('drop', e => addFiles(Array.from(e.dataTransfer.files||[])));
 $('clear').onclick = () => { state.files=[]; state.rows=[]; state.warnings=[]; renderFiles(); renderRows(); say($('msg'),''); $('warns').classList.remove('show'); };
 
-/* ---------- recognize ---------- */
 $('go').onclick = async () => {
   if (state.busy) return;
   if (!$('pw').value) return say($('authMsg'), 'Введите пароль администратора.', 'err');
@@ -339,7 +336,6 @@ function normalizeRow(r){
   return { group:String(r.group), pair:Number(r.pair), sub:Number(r.sub)||0, from:lesson(r.from), to:r.to === null ? null : lesson(r.to) };
 }
 
-/* ---------- rows editor ---------- */
 function filteredRows(){
   const q = $('filter').value.trim().toLowerCase();
   const g = $('groupFilter').value;
@@ -412,7 +408,6 @@ $('delFiltered').onclick = () => {
   toast(`Удалено строк: ${list.length}`, () => { state.rows = backup; renderRows(); });
 };
 
-/* ---------- publish ---------- */
 $('pub').onclick = async () => {
   if (!$('pw').value) return say($('pubMsg'), 'Введите пароль.', 'err');
   if (!$('date').value) return say($('pubMsg'), 'Выберите дату.', 'err');
@@ -429,7 +424,6 @@ $('pub').onclick = async () => {
   finally { $('pub').disabled = false; }
 };
 
-/* ---------- notice ---------- */
 async function loadNotice(){
   try {
     const r = await fetch('/api/site-notice', { cache:'no-store' });
@@ -452,7 +446,6 @@ $('noticeSave').onclick = async () => {
   } catch (e){ say($('noticeMsg'), 'Не удалось сохранить: ' + e.message, 'err'); }
 };
 
-/* ---------- init ---------- */
 const t = new Date(Date.now() + 864e5);
 $('date').value = `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
 $('pw').value = sessionStorage.getItem('pw') || '';
