@@ -2,19 +2,61 @@
    Как работает: после каждой загрузки замен сайт вызывает replNotify(). Здесь сравнивается набор замен
    группы на сегодня и следующие дни с тем, что устройство уже видело. Если появилось новое или
    изменилось старое, показывается уведомление.
-   Показ: в Android-приложении через плагин Capacitor LocalNotifications (его нужно добавить в сборку
-   приложения), в браузере через Notification API, если пользователь разрешил.
-   Замены загружаются, пока приложение открыто, и при его возвращении на экран. Когда приложение
-   полностью закрыто, уведомление прийти не может: для этого нужен серверный push (FCM). */
+   Показ: в Android-приложении через Capacitor Background Runner, в браузере через Notification API,
+   если пользователь разрешил.
+   Когда приложение закрыто, замены проверяет фоновый обработчик (runners/replacements.js в проекте
+   приложения): он раз в 15+ минут (точное время решает Android) запрашивает /api/replacements, сравнивает с тем,
+   что уже видел, и показывает уведомление. Сайт передаёт ему группу, включены ли уведомления и список
+   уже виденных замен, чтобы одно и то же не приходило дважды. Мгновенный серверный push (FCM) для этого не нужен. */
 (function () {
   'use strict';
 
   var SEEN_KEY = 'ksk-repl-seen';
+  var RUNNER_LABEL = 'ru.markbinon.raspisanie.replacements';
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  // Плагин считается доступным, только если он действительно есть в сборке приложения.
+  // В старых версиях приложения его нет, и тогда пункт уведомлений лучше скрыть, чем показывать неработающим.
+  function pluginPresent(c, name) {
+    return typeof c.isPluginAvailable !== 'function' || c.isPluginAvailable(name);
+  }
+
+  function runnerPlugin() {
+    var c = window.Capacitor;
+    if (!c || typeof c.isNativePlatform !== 'function' || !c.isNativePlatform()) return null;
+    if (!pluginPresent(c, 'BackgroundRunner')) return null;
+    if (c.Plugins && c.Plugins.BackgroundRunner) return c.Plugins.BackgroundRunner;
+    if (typeof c.registerPlugin === 'function') {
+      try { return c.registerPlugin('BackgroundRunner'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  function runnerDispatch(event, details) {
+    var runner = runnerPlugin();
+    if (!runner || typeof runner.dispatchEvent !== 'function') return false;
+    try {
+      var result = runner.dispatchEvent({ label: RUNNER_LABEL, event: event, details: details || {} });
+      if (result && typeof result.catch === 'function') result.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // Сообщает фоновому обработчику, для какой группы и включены ли уведомления, и передаёт список уже виденных замен.
+  function syncRunner(groupId, enabled, seen) {
+    var api = String(window.APP_API_BASE || (window.location && window.location.origin) || '').replace(/\/+$/, '');
+    return runnerDispatch('configure', {
+      group: groupId || '',
+      enabled: !!enabled,
+      api: api,
+      seen: JSON.stringify(seen || {})
+    });
+  }
 
   function nativePlugin() {
     var c = window.Capacitor;
     if (!c || typeof c.isNativePlatform !== 'function' || !c.isNativePlatform()) return null;
+    if (!pluginPresent(c, 'LocalNotifications')) return null;
     if (c.Plugins && c.Plugins.LocalNotifications) return c.Plugins.LocalNotifications;
     if (typeof c.registerPlugin === 'function') {
       try { return c.registerPlugin('LocalNotifications'); } catch (e) { return null; }
@@ -27,7 +69,7 @@
   }
 
   function supported() {
-    return !!nativePlugin() || webSupported();
+    return !!runnerPlugin() || !!nativePlugin() || webSupported();
   }
 
   function loadSeen() {
@@ -70,6 +112,8 @@
   }
 
   function show(title, body, tag) {
+    // В приложении уведомление показывает фоновый обработчик
+    if (runnerDispatch('notify', { title: title, body: body, tag: tag })) return;
     var plugin = nativePlugin();
     if (plugin && typeof plugin.schedule === 'function') {
       try {
@@ -128,6 +172,8 @@
 
     seen[baseKey] = 1;
     saveSeen(seen);
+    // Фоновый обработчик получает тот же список «виденного», поэтому не повторит уведомление
+    syncRunner(groupId, enabled, seen);
 
     // При первом запуске для группы и при включении уведомлений только запоминаем состояние.
     if (!enabled || silent || firstForGroup || !changedDates.length) return;
@@ -142,6 +188,12 @@
 
   // Запрашивает разрешение на показ уведомлений. Возвращает Promise<boolean>.
   function enable() {
+    var runner = runnerPlugin();
+    if (runner && typeof runner.requestPermissions === 'function') {
+      return Promise.resolve(runner.requestPermissions({ apis: ['notifications'] })).then(function (r) {
+        return !!r && r.notifications === 'granted';
+      }).catch(function () { return false; });
+    }
     var plugin = nativePlugin();
     if (plugin && typeof plugin.requestPermissions === 'function') {
       return Promise.resolve(plugin.requestPermissions()).then(function (r) {
@@ -158,6 +210,8 @@
     return Promise.resolve(false);
   }
 
+  // Вызывается при смене группы и при выключении уведомлений (проверка замен в этот момент не нужна).
+  window.replNotifySync = function (groupId, enabled) { syncRunner(groupId, enabled, loadSeen()); };
   window.replNotify = check;
   window.replNotifyEnable = enable;
   window.replNotifySupported = supported;

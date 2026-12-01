@@ -4128,7 +4128,7 @@ const SCHEDULE_KSK_24_3 = {
           const grp = $('notify-group'); if (grp) grp.hidden = true;
         }
         notifySwitch.addEventListener('click', () => {
-          if (!settings.notify) return;
+          if (!settings.notify) { try { if (window.replNotifySync) window.replNotifySync(currentGroupId, false); } catch (e) {} return; }
           Promise.resolve(window.replNotifyEnable ? window.replNotifyEnable() : false).then((ok) => {
             if (!ok) { settings.notify = false; saveSettings(); applySettings(); return; }
             try { if (window.replNotify) window.replNotify(REPL, currentGroupId, true, true); } catch (e) {}
@@ -4157,6 +4157,7 @@ const SCHEDULE_KSK_24_3 = {
       if (sgn) sgn.textContent = g.name + (g.spec ? ' · ' + g.spec : '');
       document.title = 'Расписание | ' + g.name;
       lastSig = '';
+      try { if (window.replNotifySync) window.replNotifySync(id, settings.notify); } catch (e) {}
     }
     // Курс, который сейчас открыт в меню (1 или 2)
     let menuCourse = 2;
