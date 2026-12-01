@@ -56,7 +56,6 @@ try {
   process.exit(1);
 }
 
-// Проверка работы сервера
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
@@ -73,15 +72,12 @@ app.get('/api/parse', (req, res) => {
   });
 });
 
-// Список из того же справочника, который использует распознавание.
 app.get('/api/parse/groups', (req, res) => {
   res.set('Cache-Control', 'no-store');
   if (!authed(req)) return res.status(401).json({ error: 'Неверный пароль' });
   return res.json({ groups: parse.groups });
 });
 
-// Короткие HTTP-запросы вместо ожидания Gemini за прокси с лимитом ~60 с.
-// Задачи хранятся в памяти одного Node-процесса и исчезают при перезапуске.
 const parseJobs = new Map();
 const JOB_TTL_MS = 10 * 60 * 1000;
 function pruneJobs() {
@@ -118,7 +114,6 @@ function startParseJob(req, res) {
   const mediaType = media_type || 'image/jpeg';
   const fingerprint = createHash('sha256').update(image).update(String(mediaType)).digest('hex');
   pruneJobs();
-  // При потере ответа повторный POST не создаёт ещё один платный вызов Gemini.
   const existing = [...parseJobs.values()].find(job => job.requestId === requestId);
   if (existing) {
     if (existing.fingerprint !== fingerprint) {
@@ -149,7 +144,6 @@ function startParseJob(req, res) {
   });
 }
 
-// Синхронный режим сохранён для старых клиентов; админка использует ?async=1.
 app.post('/api/parse', async (req, res) => {
   if (req.query.async === '1') return startParseJob(req, res);
   const started = Date.now();
@@ -187,10 +181,8 @@ app.post('/api/parse', async (req, res) => {
 app.all('/api/replacements', replacements);
 app.all('/api/site-notice', siteNotice);
 
-// Статические файлы
 app.use(express.static(__dirname));
 
-// Неизвестные API
 app.use('/api', (req, res) => {
   res.status(404).json({
     error: 'API endpoint not found',
@@ -198,7 +190,6 @@ app.use('/api', (req, res) => {
   });
 });
 
-// Обработка ошибок Express
 app.use((error, req, res, next) => {
   console.error('[SERVER ERROR]', error.stack || error);
 

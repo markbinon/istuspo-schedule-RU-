@@ -1,13 +1,3 @@
-/* Уведомления о новых заменах для выбранной группы.
-   Как работает: после каждой загрузки замен сайт вызывает replNotify(). Здесь сравнивается набор замен
-   группы на сегодня и следующие дни с тем, что устройство уже видело. Если появилось новое или
-   изменилось старое, показывается уведомление.
-   Показ: в Android-приложении через Capacitor Background Runner, в браузере через Notification API,
-   если пользователь разрешил.
-   Когда приложение закрыто, замены проверяет фоновый обработчик (runners/replacements.js в проекте
-   приложения): он раз в 15+ минут (точное время решает Android) запрашивает /api/replacements, сравнивает с тем,
-   что уже видел, и показывает уведомление. Сайт передаёт ему группу, включены ли уведомления и список
-   уже виденных замен, чтобы одно и то же не приходило дважды. Мгновенный серверный push (FCM) для этого не нужен. */
 (function () {
   'use strict';
 
@@ -15,8 +5,6 @@
   var RUNNER_LABEL = 'ru.markbinon.raspisanie.replacements';
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
-  // Плагин считается доступным, только если он действительно есть в сборке приложения.
-  // В старых версиях приложения его нет, и тогда пункт уведомлений лучше скрыть, чем показывать неработающим.
   function pluginPresent(c, name) {
     return typeof c.isPluginAvailable !== 'function' || c.isPluginAvailable(name);
   }
@@ -42,7 +30,6 @@
     } catch (e) { return false; }
   }
 
-  // Сообщает фоновому обработчику, для какой группы и включены ли уведомления, и передаёт список уже виденных замен.
   function syncRunner(groupId, enabled, seen) {
     var api = String(window.APP_API_BASE || (window.location && window.location.origin) || '').replace(/\/+$/, '');
     return runnerDispatch('configure', {
@@ -94,7 +81,6 @@
     return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1];
   }
 
-  // Одинаковый набор строк всегда даёт одну и ту же подпись, независимо от порядка.
   function signature(rows) {
     return rows.map(function (r) {
       return [Number(r.pair) || 0, r.sub || 0, r.to ? JSON.stringify(r.to) : ''].join(':');
@@ -112,7 +98,6 @@
   }
 
   function show(title, body, tag) {
-    // В приложении уведомление показывает фоновый обработчик
     if (runnerDispatch('notify', { title: title, body: body, tag: tag })) return;
     var plugin = nativePlugin();
     if (plugin && typeof plugin.schedule === 'function') {
@@ -127,7 +112,7 @@
         });
         if (result && typeof result.catch === 'function') result.catch(function () { showWeb(title, body, tag); });
         return;
-      } catch (e) { /* пробуем вариант для браузера */ }
+      } catch (e) {}
     }
     showWeb(title, body, tag);
   }
@@ -137,10 +122,6 @@
     try { new Notification(title, { body: body, tag: tag }); } catch (e) {}
   }
 
-  /* Вызывается после загрузки замен.
-     repl — объект вида { 'ГГГГ-ММ-ДД': { идентификатор_группы: [строки замен] } },
-     enabled — включены ли уведомления в настройках,
-     silent — только запомнить текущее состояние, ничего не показывая. */
   function check(repl, groupId, enabled, silent) {
     if (!repl || typeof repl !== 'object' || !groupId) return;
     var seen = loadSeen();
@@ -150,7 +131,6 @@
     var changedDates = [];
     var pairsByDate = {};
 
-    // Забываем уже прошедшие дни, чтобы хранилище не росло.
     Object.keys(seen).forEach(function (k) {
       if (k.indexOf('__g:') === 0) return;
       var date = k.split('|')[1];
@@ -172,10 +152,8 @@
 
     seen[baseKey] = 1;
     saveSeen(seen);
-    // Фоновый обработчик получает тот же список «виденного», поэтому не повторит уведомление
     syncRunner(groupId, enabled, seen);
 
-    // При первом запуске для группы и при включении уведомлений только запоминаем состояние.
     if (!enabled || silent || firstForGroup || !changedDates.length) return;
 
     var title = 'Новые замены в расписании';
@@ -186,7 +164,6 @@
     show(title, parts.join('. '), 'repl-' + groupId);
   }
 
-  // Запрашивает разрешение на показ уведомлений. Возвращает Promise<boolean>.
   function enable() {
     var runner = runnerPlugin();
     if (runner && typeof runner.requestPermissions === 'function') {
@@ -210,10 +187,7 @@
     return Promise.resolve(false);
   }
 
-  // Вызывается при смене группы и при выключении уведомлений (проверка замен в этот момент не нужна).
   window.replNotifySync = function (groupId, enabled) { syncRunner(groupId, enabled, loadSeen()); };
-  // Проверка из настроек: запрашивает разрешение (если нужно) и сразу показывает тестовое уведомление.
-  // Возвращает Promise: 'sent', 'denied' или 'unsupported'.
   window.replNotifyTest = function () {
     if (!supported()) return Promise.resolve('unsupported');
     return enable().then(function (ok) {

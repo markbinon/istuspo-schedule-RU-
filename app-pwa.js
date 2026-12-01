@@ -1,5 +1,3 @@
-/* Веб-приложение для iPhone и браузеров: регистрация service worker и подсказка,
-   как добавить сайт на экран «Домой». Внутри Android-приложения (Capacitor) ничего не делает. */
 (function () {
   'use strict';
 
@@ -44,6 +42,5 @@
     document.body.appendChild(box);
   }
 
-  // Показываем чуть позже, чтобы не мешать выбору группы при первом входе.
   window.addEventListener('load', function () { setTimeout(showHint, 4000); });
 })();

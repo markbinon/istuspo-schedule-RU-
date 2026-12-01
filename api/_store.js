@@ -4,7 +4,6 @@ const find = (re) => {
   return k ? process.env[k] : undefined;
 };
 
-// Поддержка переменных Upstash и совместимых названий
 const URL_ = (
   find(/^UPSTASH_REDIS_REST_URL$/) ||
   find(/^REST(_API)?_URL$/) ||
@@ -128,7 +127,6 @@ async function saveNotice(notice) {
   }
 }
 
-// Проверка пароля администратора
 function authed(req) {
   const p = String(process.env.ADMIN_PASSWORD || '').trim();
   const h = String(req.headers['x-admin-password'] || '').trim();

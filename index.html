@@ -16,16 +16,13 @@
   <meta name="apple-mobile-web-app-title" content="Расписание">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23db2777'/%3E%3Cpath d='M9 12h14M9 17h14M9 22h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <!-- Веб-приложение (PWA): установка на экран «Домой» на iPhone и в браузерах -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <script src="app-pwa.js" defer></script>
-  <!-- Android-приложение: адрес API, проверка обновлений, кнопка «Назад» (в браузере ничего не делают) -->
   <script src="app-config.js"></script>
   <script src="app-update.js" defer></script>
   <script src="app-notify.js" defer></script>
   <script>
-    /* Применяем сохранённые настройки до первой отрисовки, чтобы не было мигания */
     (function () {
       var r = document.documentElement, t = 'sakura', g = 'on', f = 'md', m = 'on', c = 'off', te = 'on', ro = 'on', ff = 'custom';
       try {
@@ -53,9 +50,6 @@
       font-display: swap;
     }
 
-    /* =====================================================
-       Токены и темы
-       ===================================================== */
     :root {
       --font: 'SF Pro Expanded', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --ease: cubic-bezier(.16, 1, .3, 1);
@@ -64,12 +58,10 @@
       --sal: env(safe-area-inset-left, 0px);
       --sar: env(safe-area-inset-right, 0px);
 
-      /* sakura (по умолчанию) */
       --bg: 16 7 14; --bg2: 84 20 58; --surface: 34 16 28; --text: 255 240 246;
       --accent: 244 114 182; --accent2: 225 29 72; --strong: 219 39 119;
       --glow1: 244 114 182; --glow2: 192 132 252; --shadow: 15 3 10;
 
-      /* общее для тёмных тем */
       --g1: 255 255 255 / .085; --g2: 255 255 255 / .028;
       --line: 255 255 255 / .11;
       --warn: 251 191 36; --bad: 251 113 133; --ok: 74 222 128;
@@ -87,7 +79,6 @@
     html[data-theme="cloud"]    { --bg: 236 240 252; --bg2: 205 216 255; --surface: 255 255 255; --text: 30 27 46;  --accent: 79 70 229;  --accent2: 139 92 246; --strong: 99 102 241; --glow1: 129 140 248; --glow2: 244 114 182; --shadow: 80 90 140; }
     html[data-theme="peach"]    { --bg: 255 246 240; --bg2: 255 214 186; --surface: 255 255 255; --text: 62 33 22;  --accent: 194 65 12;  --accent2: 219 39 119; --strong: 234 88 12; --glow1: 251 146 60;  --glow2: 244 114 182; --shadow: 160 90 50; }
     html[data-theme="mint"]     { --bg: 235 250 244; --bg2: 178 238 214; --surface: 255 255 255; --text: 8 47 38;   --accent: 4 120 87;   --accent2: 13 148 136; --strong: 5 140 100; --glow1: 52 211 153;  --glow2: 56 189 248;  --shadow: 40 110 90; }
-    /* Общие правила для светлых тем */
     html[data-theme="cloud"], html[data-theme="peach"], html[data-theme="mint"] {
       --g1: 255 255 255 / .8; --g2: 255 255 255 / .52;
       --line: 60 60 90 / .13;
@@ -99,15 +90,8 @@
     html[data-fs="sm"] { font-size: 14.5px; }
     html[data-fs="lg"] { font-size: 17.5px; }
 
-    /* =====================================================
-       Новый дизайн v3 — чистая «карточная» типографика,
-       акцентные полосы состояний, мягкое стекло
-       ===================================================== */
     :root { --r-lg: 1.25rem; --r-md: .95rem; --r-sm: .7rem; }
 
-    /* =====================================================
-       База
-       ===================================================== */
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; }
     html { font-size: 16px; -webkit-text-size-adjust: 100%; background: rgb(var(--bg)); scroll-behavior: smooth; }
@@ -135,7 +119,6 @@
     ::-webkit-scrollbar-thumb { background: rgb(var(--text) / .18); border-radius: 9999px; }
     ::-webkit-scrollbar-track { background: transparent; }
 
-    /* Фон: мягкое свечение + тонкая точечная сетка */
     .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
       background: radial-gradient(80% 55% at 12% -10%, rgb(var(--bg2) / .7), transparent 70%), radial-gradient(65% 45% at 100% 108%, rgb(var(--bg2) / .4), transparent 72%); }
     .bg::after { content: ""; position: absolute; inset: 0;
@@ -147,7 +130,6 @@
     @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(3rem, 2.5rem, 0) scale(1.1); } }
     html[data-glass="off"] .blob, html[data-glass="off"] .bg::after { display: none; }
 
-    /* Поверхности */
     .surface {
       background: linear-gradient(160deg, rgb(var(--g1)), rgb(var(--g2)));
       border: 1px solid rgb(var(--line));
@@ -161,9 +143,6 @@
       -webkit-backdrop-filter: none; backdrop-filter: none;
     }
 
-    /* =====================================================
-       Каркас
-       ===================================================== */
     .app {
       position: relative; z-index: 1;
       width: 100%; max-width: 44rem; margin: 0 auto;
@@ -194,9 +173,6 @@
       .week .wk { display: none; }
     }
 
-    /* =====================================================
-       Шапка
-       ===================================================== */
     .brand { display: flex; align-items: center; gap: .75rem; padding: .15rem .1rem 0; }
     .brand-text { flex: 1; min-width: 0; }
     .eyebrow { display: block; font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
@@ -217,7 +193,6 @@
     }
     .icon-btn:active, .group-btn:active, .day:active, .week button:active, .today-btn:active { transform: scale(.96); }
     .icon-btn .ico { width: 1.25rem; height: 1.25rem; }
-    /* Статус недели дублирует переключатель — оставлен только для экранных читалок */
     .status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .pulse { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: rgb(var(--accent)); flex: none; }
     .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgb(var(--accent)); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
@@ -227,7 +202,6 @@
       .swap:hover { background: rgb(var(--accent) / .16); border-color: rgb(var(--accent) / .4); }
     }
 
-    /* Переключатель недели */
     .week { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: .25rem; border-radius: 9999px; }
     .week-thumb {
       position: absolute; top: .25rem; bottom: .25rem; left: .25rem; width: calc(50% - .25rem);
@@ -245,7 +219,6 @@
     .live { width: .45rem; height: .45rem; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent)); flex: none; }
     .week button[aria-pressed="true"] .live { background: #fff; box-shadow: 0 0 8px rgb(255 255 255 / .8); }
 
-    /* Дни недели */
     .days {
       position: sticky; top: calc(.4rem + var(--sat)); z-index: 30;
       display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .25rem;
@@ -301,9 +274,6 @@
       .day-flag { order: 2; width: .5rem; height: .5rem; margin: 0 .2rem 0 0; }
     }
 
-    /* =====================================================
-       Основная колонка
-       ===================================================== */
     .dayhead { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; padding: .3rem .2rem 0; }
     .dayhead h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; font-size: 1.75rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
     .dayhead .sub { margin-top: .25rem; font-size: .84rem; color: rgb(var(--text) / .6); }
@@ -333,7 +303,6 @@
     }
     .note .ico { width: 1.1rem; height: 1.1rem; }
 
-    /* Баннер «сейчас / дальше» */
     .hero {
       display: flex; align-items: center; gap: .9rem; padding: .95rem 1.05rem; border-radius: var(--r-lg);
       background: linear-gradient(135deg, rgb(var(--strong) / .3), rgb(var(--accent2) / .08));
@@ -351,9 +320,6 @@
     .hero-line { font-size: .88rem; font-weight: 600; color: rgb(var(--text) / .85); }
     .hero-line b { color: rgb(var(--accent)); font-weight: 800; }
 
-    /* =====================================================
-       Таймлайн пар
-       ===================================================== */
     .timeline { display: flex; flex-direction: column; }
     .timeline.anim .pair, .timeline.anim .gap-row, .timeline.anim .empty { animation: rise .55s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
     @keyframes rise { from { opacity: 0; transform: translate3d(var(--dx, 0px), 14px, 0); } to { opacity: 1; transform: none; } }
@@ -422,9 +388,6 @@
     html[data-compact="on"] .sub-row { padding: .3rem .5rem; font-size: .76rem; }
     html[data-compact="on"] .pair-name { font-size: .95rem; }
 
-    /* =====================================================
-       Оверлеи: настройки и выбор группы
-       ===================================================== */
     .overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; }
     .overlay.open { display: flex; }
     .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .58); animation: fade .25s ease; }
@@ -481,7 +444,6 @@
     .btn[hidden] { display: none; }
     @media (hover: hover) { .btn:not(.btn-primary):hover { background: rgb(var(--text) / .12); } }
 
-    /* Выбор группы */
     .gm-sheet { max-width: 28rem; padding-top: .6rem; }
     .gm-head { text-align: center; padding: .6rem 0 1.2rem; }
     .gm-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; margin-top: .3rem; }
@@ -502,9 +464,6 @@
     .gm-foot { margin-top: 1rem; text-align: center; font-size: .75rem; line-height: 1.4; color: rgb(var(--text) / .55); }
     @media (hover: hover) { .gm-btn:hover { border-color: rgb(var(--accent) / .55); transform: translateY(-1px); } .gm-btn:hover::before { opacity: .6; } }
 
-    /* =====================================================
-       Режимы и адаптация
-       ===================================================== */
     html[data-motion="off"] .blob, html[data-motion="off"] .pulse::after, html[data-motion="off"] .badge-live i { animation: none; }
     html[data-motion="off"] .timeline.anim .pair, html[data-motion="off"] .timeline.anim .gap-row, html[data-motion="off"] .timeline.anim .empty,
     html[data-motion="off"] .sheet, html[data-motion="off"] .scrim { animation: none; }
@@ -525,7 +484,6 @@
     @media (max-height: 480px) and (orientation: landscape) {
       .days { position: static; }
     }
-    /* Производительность на телефонах: меньше дорогих эффектов размытия */
     @media (max-width: 700px), (hover: none) and (pointer: coarse) {
       .surface { -webkit-backdrop-filter: blur(10px) saturate(125%); backdrop-filter: blur(10px) saturate(125%); }
       html[data-glass="on"] .scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -538,7 +496,6 @@
       .surface { background: #fff; box-shadow: none; border-color: #bbb; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
   
-/* Меню скачивания приложения — цвета берутся из активной темы сайта */
 .download-app-trigger {
   display: flex;
   align-items: center;
@@ -651,13 +608,11 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
   </style>
 </head>
 <body>
-<!-- Заставка при входе: показывается только внутри Android-приложения (Capacitor) -->
 <style id="app-splash-css">
 #app-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4.5vh,30px);
   background:radial-gradient(120% 90% at 50% 40%,rgb(var(--bg2)/.6),rgb(var(--bg)) 64%),rgb(var(--bg));
   transition:opacity .45s ease;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 #app-splash[hidden]{display:none}
-/* Системная заставка Android — однотонный #10070e. Плавно переходим от него к цвету темы, без вспышки. */
 #app-splash::before{content:'';position:absolute;inset:0;background:#10070e;opacity:1;pointer-events:none;animation:sp-cover .5s ease-out .05s forwards}
 @keyframes sp-cover{to{opacity:0}}
 #app-splash.is-leaving{opacity:0;pointer-events:none}
@@ -779,7 +734,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
   </div>
 
 
-  <!-- Меню скачивания приложения -->
   <div id="download-app-overlay" class="download-overlay" role="dialog" aria-modal="true" aria-labelledby="download-app-title" aria-hidden="true">
     <div class="download-scrim" data-download-close></div>
     <section class="download-panel" role="document">
@@ -827,7 +781,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     </section>
   </div>
 
-  <!-- Выбор группы -->
   <div id="group-menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="group-menu-title">
     <div id="group-scrim" class="scrim"></div>
     <div class="sheet gm-sheet">
@@ -847,7 +800,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     </div>
   </div>
 
-  <!-- Настройки -->
   <div id="settings-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div id="settings-backdrop" class="scrim"></div>
     <div class="sheet">
@@ -3571,12 +3523,7 @@ const SCHEDULE_KSK_24_3 = {
     };
 
 
-    // ===== Группы =====
-    // Чтобы меню выбора показывалось при каждом открытии сайта, поставьте true.
     const ALWAYS_SHOW_MENU = false;
-    // Чтобы добавить группу: 1) объявите расписание выше (const SCHEDULE_xxx = {top:{}, bottom:{}}),
-    // 2) добавьте строку сюда, 3) добавьте её же в api/parse.js (GROUPS), чтобы отслеживались замены.
-    // id должен совпадать с id в api/parse.js. course: 1, 2 или 3 — в каком курсе показывать группу в меню.
     const SPEC_KSK = 'Компьютерные системы и комплексы';
     const SPEC_BU = 'Бухгалтерский учёт';
     const SPEC_ISPR = 'Информационные системы и программирование';
@@ -3628,7 +3575,6 @@ const SCHEDULE_KSK_24_3 = {
     ];
 
 
-    // ===== Утилиты =====
     const $ = (id) => document.getElementById(id);
     const pad = (n) => String(n).padStart(2, '0');
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3656,7 +3602,6 @@ const SCHEDULE_KSK_24_3 = {
     };
     const svg = (name) => `<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
 
-    // ===== Замены =====
     let REPL = {};
     let replVer = 0;
     let replLoadedAt = 0;
@@ -3679,8 +3624,6 @@ const SCHEDULE_KSK_24_3 = {
     let realTodayIndex = -1;
     let realWeekType = "top";
 
-    // Опорная точка: неделя, начинающаяся в понедельник 26.10.2026, — верхняя.
-    // Дальше недели чередуются: верхняя, нижняя, верхняя, ... (смена в понедельник).
     const ANCHOR_MONDAY = new Date(2026, 9, 26);
 
     function getWeekType(d) {
@@ -3706,8 +3649,6 @@ const SCHEDULE_KSK_24_3 = {
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
 
-    // sub: 0 — изменение всей пары, 1/2 — только этой подгруппы.
-    // Точечные изменения складываются в p.subs и не затрагивают остальных студентов пары.
     function getPairs(week, day) {
       const out = ((scheduleData[week] || {})[day] || []).map((p) => ({ ...p }));
       const rows = ((REPL[dateFor(week, day)] || {})[currentGroupId]) || [];
@@ -3715,7 +3656,7 @@ const SCHEDULE_KSK_24_3 = {
       const locate = (pairNum) => {
         const i = out.findIndex((p) => p.num === pairNum);
         if (i >= 0) return i;
-        if (!PAIR_TIMES[pairNum]) return -1; // неизвестный номер пары — игнорируем
+        if (!PAIR_TIMES[pairNum]) return -1;
         return out.push({ ...PAIR_TIMES[pairNum], num: pairNum, name: '', teacher: '', room: '' }) - 1;
       };
 
@@ -3729,7 +3670,6 @@ const SCHEDULE_KSK_24_3 = {
           if (!r.to) { p.cancelled = true; p.subs = []; return; }
           Object.assign(p, {
             name: r.to.subject, teacher: r.to.teacher || '',
-            // Если в листе замен аудитория не указана — оставляем аудиторию из основного расписания
             room: r.to.room ? 'ауд. ' + String(r.to.room).replace(/^ауд\.?\s*/i, '') : (p.room || ''),
             replaced: true, cancelled: false, subs: [],
           });
@@ -3750,7 +3690,6 @@ const SCHEDULE_KSK_24_3 = {
 
       out.forEach((p) => {
         if (!p.subs || !p.subs.length) return;
-        // Пара гаснет целиком, только если отменены обе подгруппы явно.
         const both = p.subs.some((s) => s.sub === 1) && p.subs.some((s) => s.sub === 2);
         if (both && p.subs.every((s) => s.cancelled)) { p.cancelled = true; p.replaced = false; return; }
         p.subCancelled = p.subs.some((s) => s.cancelled);
@@ -3760,12 +3699,10 @@ const SCHEDULE_KSK_24_3 = {
       return out.sort((a, b) => a.num - b.num);
     }
 
-    // У пары без строки в базовом расписании названия нет — подставляем понятную подпись.
     const pairTitle = (p) => p.name || (p.subs && p.subs.length ? 'Пара по подгруппам' : '');
 
     let replacementsRequest = null;
     async function loadReplacements() {
-      // Не запускаем одинаковые запросы параллельно и не тратим трафик в фоне.
       if (document.hidden) return;
       if (replacementsRequest) return replacementsRequest;
       replacementsRequest = (async () => {
@@ -3791,7 +3728,6 @@ const SCHEDULE_KSK_24_3 = {
           renderSchedule(false);
           try { if (window.replNotify) window.replNotify(REPL, currentGroupId, settings.notify); } catch (e) {}
         } catch (error) {
-          // При временной ошибке сохраняем последние успешно загруженные замены.
           console.warn('Не удалось обновить замены расписания:', error);
         } finally {
           replacementsRequest = null;
@@ -3800,11 +3736,10 @@ const SCHEDULE_KSK_24_3 = {
       return replacementsRequest;
     }
 
-    // ===== Текущее время =====
     function nowTarget() {
       const now = new Date(), wt = getWeekType(now), dow = now.getDay();
       if (dow >= 1 && dow <= 6) return { week: wt, day: days[dow - 1] };
-      return { week: wt === 'top' ? 'bottom' : 'top', day: days[0] }; // воскресенье: показываем следующую неделю
+      return { week: wt === 'top' ? 'bottom' : 'top', day: days[0] };
     }
     function refreshReal() {
       const now = new Date();
@@ -3820,7 +3755,6 @@ const SCHEDULE_KSK_24_3 = {
       $("dot-bottom").classList.toggle("hidden", realWeekType !== "bottom");
     }
 
-    // ===== Навигация =====
     function initDaysNav() {
       const nav = $("days-nav");
       nav.innerHTML = days.map((day, i) => `
@@ -3839,7 +3773,6 @@ const SCHEDULE_KSK_24_3 = {
         const day = days[i];
         const d = dateObjFor(currentWeek, day);
         const pairs = getPairs(currentWeek, day);
-        // Один проход вместо отдельных filter()/some() по одному и тому же массиву.
         let n = 0, changed = false;
         for (const pair of pairs) {
           if (!pair.cancelled) n++;
@@ -3875,7 +3808,6 @@ const SCHEDULE_KSK_24_3 = {
     }
     function goToday() { const t = nowTarget(); goTo(t.week, t.day, 0, true); }
 
-    // ===== Отрисовка =====
     let lastSig = '';
     function heroHtml(pairs, nowMin) {
       const act = pairs.filter((p) => !p.cancelled && p.start && p.end);
@@ -3905,7 +3837,6 @@ const SCHEDULE_KSK_24_3 = {
       const nowMin = now.getHours() * 60 + now.getMinutes();
       const isToday = realTodayIndex >= 0 && days[realTodayIndex] === currentDay && currentWeek === realWeekType;
       const pairs = getPairs(currentWeek, currentDay);
-      // Считаем статистику одним проходом, не создавая два промежуточных массива.
       let active = 0, changed = 0;
       for (const pair of pairs) {
         if (!pair.cancelled) active++;
@@ -3922,7 +3853,6 @@ const SCHEDULE_KSK_24_3 = {
       const target = nowTarget();
       const showToday = currentWeek !== target.week || currentDay !== target.day;
 
-      // Следующая пара (для подсветки)
       let nextNum = -1;
       if (isToday) {
         const nx = pairs.find((p) => !p.cancelled && p.start && toMin(p.start) > nowMin);
@@ -3944,7 +3874,6 @@ const SCHEDULE_KSK_24_3 = {
           const ongoing = isToday && !it.cancelled && it.start && nowMin >= toMin(it.start) && nowMin < toMin(it.end);
           const past = isToday && it.end && nowMin >= toMin(it.end);
           const subs = it.cancelled ? [] : (it.subs || []);
-          // Собираем статусы подгрупп за один проход, без двух временных массивов.
           const cancelledSubs = [], activeSubs = [];
           for (const sub of subs) {
             (sub.cancelled ? cancelledSubs : activeSubs).push(`п/г ${sub.sub}`);
@@ -4013,7 +3942,6 @@ const SCHEDULE_KSK_24_3 = {
       container.innerHTML = listHtml;
     }
 
-    // ===== Настройки =====
     const THEMES = [
       { id: 'auto',     name: 'Как в системе', bg: '#0d060a', c1: '#f472b6', c2: '#6366f1', auto: true },
       { id: 'sakura',   name: 'Сакура',   bg: '#10070e', c1: '#ff82be', c2: '#e11d5a' },
@@ -4082,7 +4010,6 @@ const SCHEDULE_KSK_24_3 = {
       }));
     }
 
-    // ===== Оверлеи =====
     function setBackgroundInert(on) {
       const app = $('app');
       if (on) app.setAttribute('inert', ''); else app.removeAttribute('inert');
@@ -4124,7 +4051,6 @@ const SCHEDULE_KSK_24_3 = {
       document.querySelectorAll('.switch[data-setting]').forEach((sw) => sw.addEventListener('click', () => {
         const k = sw.dataset.setting; settings[k] = !settings[k]; saveSettings(); applySettings();
       }));
-      // Уведомления о заменах: при включении просим разрешение и запоминаем текущие замены, чтобы не слать старые.
       const notifySwitch = $('notify-switch');
       if (notifySwitch) {
         if (!(window.replNotifySupported && window.replNotifySupported())) {
@@ -4154,7 +4080,6 @@ const SCHEDULE_KSK_24_3 = {
       $('settings-reset').addEventListener('click', () => { settings = { ...DEFAULT_SETTINGS }; saveSettings(); applySettings(); });
     }
 
-    // ===== Выбор группы =====
     const GROUP_KEY = 'ksk-group';
     function loadGroupId() {
       try { const id = localStorage.getItem(GROUP_KEY); return GROUPS.some((g) => g.id === id) ? id : null; } catch (e) { return null; }
@@ -4172,7 +4097,6 @@ const SCHEDULE_KSK_24_3 = {
       lastSig = '';
       try { if (window.replNotifySync) window.replNotifySync(id, settings.notify); } catch (e) {}
     }
-    // Курс, который сейчас открыт в меню (1 или 2)
     let menuCourse = 2;
     function renderGroupMenu() {
       const list = $('group-list');
@@ -4182,7 +4106,6 @@ const SCHEDULE_KSK_24_3 = {
         list.innerHTML = `<p class="gm-empty">Расписание ${menuCourse} курса пока не добавлено.</p>`;
         return;
       }
-      // «Текущая» только у реально сохранённой группы (при первом входе её ещё нет)
       const savedId = loadGroupId();
       list.innerHTML = items.map((g) => `
         <button type="button" class="gm-btn ${g.id === savedId ? 'current' : ''}" data-group-id="${g.id}">
@@ -4195,7 +4118,6 @@ const SCHEDULE_KSK_24_3 = {
       lastFocus = document.activeElement;
       const cur = GROUPS.find((g) => g.id === currentGroupId);
       menuCourse = cur ? cur.course : 2;
-      // Первый вход (или включён «Спрашивать группу при входе») — вопрос, иначе — замена группы
       const asking = !loadGroupId() || settings.askGroup;
       $('group-menu-title').textContent = asking ? 'Какая у тебя группа?' : 'Заменить группу';
       $('gm-sub').textContent = asking ? 'Выбери курс и группу — выбор запомнится на этом устройстве' : 'Выбери новую группу — прежняя заменится';
@@ -4204,7 +4126,6 @@ const SCHEDULE_KSK_24_3 = {
       document.documentElement.classList.add('modal-open');
       setBackgroundInert(true);
       const first = document.querySelector('#group-list .gm-btn') || document.querySelector('#course-seg button[aria-pressed="true"]');
-      // Пока группа не выбрана, фокус на заголовке, чтобы ни одна группа не выглядела выбранной
       if (!loadGroupId()) $('group-menu-title').focus();
       else if (first) first.focus();
     }
@@ -4223,7 +4144,6 @@ const SCHEDULE_KSK_24_3 = {
       goTo(t.week, t.day, 0, true);
     }
 
-    // ===== Запуск =====
     window.addEventListener('DOMContentLoaded', () => {
       initSettings();
       const savedGroup = loadGroupId();
@@ -4245,7 +4165,6 @@ const SCHEDULE_KSK_24_3 = {
       }));
       if (!savedGroup || ALWAYS_SHOW_MENU || settings.askGroup) showGroupMenu();
 
-      // Клавиатура: Esc закрывает окна, стрелки листают дни
       document.addEventListener('keydown', (e) => {
         const settingsOpen = isOpen('settings-overlay'), groupOpen = isOpen('group-menu');
         if (e.key === 'Escape') {
@@ -4263,7 +4182,6 @@ const SCHEDULE_KSK_24_3 = {
         else if (e.key === 'ArrowLeft') stepDay(-1);
       });
 
-      // Свайпы по списку пар: влево — следующий день, вправо — предыдущий
       let sx = 0, sy = 0, st = 0;
       const area = $('main-area');
       area.addEventListener('touchstart', (e) => {
@@ -4276,7 +4194,6 @@ const SCHEDULE_KSK_24_3 = {
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700) stepDay(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Минутный тик: статус пары, прогресс, смена дня и недели
       const tick = () => {
         const pw = realWeekType, pd = realTodayIndex;
         refreshReal();
@@ -4293,14 +4210,12 @@ const SCHEDULE_KSK_24_3 = {
     });
   </script>
   <script>
-  // Ненавязчивое уведомление о технических работах из админ-панели.
   (function () {
     'use strict';
     var noticeId = 'site-maintenance-notice';
     var noticeRequest = null;
 
     async function refreshSiteNotice() {
-      // Не опрашиваем API, пока вкладка скрыта, и не дублируем запросы.
       if (document.hidden || noticeRequest) return;
       noticeRequest = (async function () {
         try {
@@ -4342,7 +4257,6 @@ const SCHEDULE_KSK_24_3 = {
           if (titleEl) titleEl.textContent = typeof notice.title === 'string' && notice.title.trim() ? notice.title : 'Временно не работает';
           if (subEl) subEl.textContent = typeof notice.sub === 'string' && notice.sub.trim() ? notice.sub : 'Ведутся технические работы. Загляните позже.';
         } catch (error) {
-          // Ошибка API не должна блокировать расписание.
           console.warn('Не удалось получить статус технических работ:', error);
         } finally {
           noticeRequest = null;
@@ -4369,7 +4283,6 @@ const SCHEDULE_KSK_24_3 = {
     (function () {
       var overlay = document.getElementById('download-app-overlay');
       var openButton = document.getElementById('download-app-trigger');
-      /* Внутри Android-приложения (Capacitor) кнопка «Скачать приложение» не нужна: убираем её вместе с меню. */
       var C = window.Capacitor;
       var inApp = !!C && (typeof C.isNativePlatform === 'function' ? C.isNativePlatform() : true);
       if (inApp) { if (overlay) overlay.remove(); if (openButton) openButton.remove(); return; }
