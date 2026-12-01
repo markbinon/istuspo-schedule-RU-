@@ -1,10 +1,9 @@
 
-var CACHE = 'schedule-v10';
+var CACHE = 'schedule-v11';
 
 var SHELL = [
   '/',
   '/index.html',
-  '/college.jpg',
   '/manifest.webmanifest',
   '/app-config.js',
   '/app-pwa.js',
