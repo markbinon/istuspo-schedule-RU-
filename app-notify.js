@@ -1,11 +1,3 @@
-/* Уведомления о новых заменах для выбранной группы.
-   Как работает: после каждой загрузки замен сайт вызывает replNotify(). Здесь сравнивается набор замен
-   группы на сегодня и следующие дни с тем, что устройство уже видело. Если появилось новое или
-   изменилось старое, показывается уведомление.
-   Показ: в Android-приложении через плагин Capacitor LocalNotifications (его нужно добавить в сборку
-   приложения), в браузере через Notification API, если пользователь разрешил.
-   Замены загружаются, пока приложение открыто, и при его возвращении на экран. Когда приложение
-   полностью закрыто, уведомление прийти не может: для этого нужен серверный push (FCM). */
 (function () {
   'use strict';
 
@@ -52,7 +44,6 @@
     return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1];
   }
 
-  // Одинаковый набор строк всегда даёт одну и ту же подпись, независимо от порядка.
   function signature(rows) {
     return rows.map(function (r) {
       return [Number(r.pair) || 0, r.sub || 0, r.to ? JSON.stringify(r.to) : ''].join(':');
@@ -83,7 +74,7 @@
         });
         if (result && typeof result.catch === 'function') result.catch(function () { showWeb(title, body, tag); });
         return;
-      } catch (e) { /* пробуем вариант для браузера */ }
+      } catch (e) {}
     }
     showWeb(title, body, tag);
   }
@@ -93,10 +84,6 @@
     try { new Notification(title, { body: body, tag: tag }); } catch (e) {}
   }
 
-  /* Вызывается после загрузки замен.
-     repl — объект вида { 'ГГГГ-ММ-ДД': { идентификатор_группы: [строки замен] } },
-     enabled — включены ли уведомления в настройках,
-     silent — только запомнить текущее состояние, ничего не показывая. */
   function check(repl, groupId, enabled, silent) {
     if (!repl || typeof repl !== 'object' || !groupId) return;
     var seen = loadSeen();
@@ -106,7 +93,6 @@
     var changedDates = [];
     var pairsByDate = {};
 
-    // Забываем уже прошедшие дни, чтобы хранилище не росло.
     Object.keys(seen).forEach(function (k) {
       if (k.indexOf('__g:') === 0) return;
       var date = k.split('|')[1];
@@ -129,7 +115,6 @@
     seen[baseKey] = 1;
     saveSeen(seen);
 
-    // При первом запуске для группы и при включении уведомлений только запоминаем состояние.
     if (!enabled || silent || firstForGroup || !changedDates.length) return;
 
     var title = 'Новые замены в расписании';
@@ -140,7 +125,6 @@
     show(title, parts.join('. '), 'repl-' + groupId);
   }
 
-  // Запрашивает разрешение на показ уведомлений. Возвращает Promise<boolean>.
   function enable() {
     var plugin = nativePlugin();
     if (plugin && typeof plugin.requestPermissions === 'function') {

@@ -1,19 +1,14 @@
-/* Проверка обновлений Android-приложения.
-   Работает только внутри приложения (Capacitor). На сайте и в PWA ничего не делает.
-   Берёт последний релиз из GitHub Releases, сравнивает номер сборки (versionCode) с установленным
-   и, если есть новее, показывает окно с кнопкой «Скачать». */
 (function () {
   'use strict';
 
   var REPO = 'markbinon/-.apk';
-  var CHECK_EVERY_MS = 6 * 60 * 60 * 1000; // не чаще раза в 6 часов
+  var CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
   var LS_LAST = 'appUpdate.lastCheck';
   var LS_SKIP = 'appUpdate.skip';
 
   var cap = window.Capacitor;
   if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return;
 
-  // Остальное поведение, нужное только в приложении (кнопка «Назад»), лежит в app-native.js.
   (function () {
     var s = document.createElement('script');
     s.src = 'app-native.js';
@@ -21,9 +16,6 @@
     document.head.appendChild(s);
   })();
 
-  // Переезд на русский хостинг. Старые версии приложения открывают сайт с Vercel (другой адрес):
-  // там вместо обычной проверки показываем кнопку на весь экран, которая скачивает новое приложение.
-  // Новое приложение открывает NEW_HOST, поэтому его этот экран не затрагивает.
   var NEW_HOST = 'istuedu.layero.app';
   var APK_URL = 'https://github.com/markbinon/-.apk/releases/latest/download/raspisanie.apk';
 
@@ -46,7 +38,6 @@
       '<span class="s">Вышла новая версия, старая скоро перестанет работать. Нажмите в любом месте экрана, чтобы скачать.</span>' +
       '<span class="h">Откройте скачанный файл из уведомления и подтвердите установку.</span>';
     b.onclick = function () {
-      // Ссылка на другой домен открывается в системном браузере, он и скачает файл.
       window.location.href = APK_URL;
     };
     (document.body || document.documentElement).appendChild(b);
@@ -115,7 +106,6 @@
     el.querySelector('#appUpdateGo').onclick = function () {
       el.querySelector('#appUpdateHint').hidden = false;
       el.querySelector('#appUpdateGo').textContent = 'Скачать ещё раз';
-      // Ссылка на другой домен открывается в системном браузере, он и скачает файл.
       window.location.href = apkUrl;
     };
   }
@@ -134,10 +124,9 @@
       var asset = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
       if (!asset) return;
       showDialog(release, asset.browser_download_url, number);
-    }).catch(function () { /* нет сети или лимит GitHub: попробуем позже */ });
+    }).catch(function () {});
   }
 
-  // Для проверки вручную из консоли: appUpdateCheck()
   window.appUpdateCheck = function () { check(true); };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { check(false); });

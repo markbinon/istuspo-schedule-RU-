@@ -1,13 +1,9 @@
 const { authed } = require('./_store');
 
-// Куда стучаться: напрямую в Google или через ваш релей за границей.
-// Задайте GEMINI_BASE_URL в переменных окружения Layero (адрес воркера).
 const API_BASE = (process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').trim().replace(/\/+$/, '');
-// Фоновая задача может жить дольше HTTP-запроса Layero, но не бесконечно.
 const MODEL_TIMEOUT_MS = Math.min(120000, Math.max(1000,
   Number(process.env.GEMINI_TIMEOUT_MS) || 90000));
 
-// Название группы из таблицы -> id группы на сайте
 const GROUPS = {
   'мкск251': 'ksk-25-1', 'мкск252': 'ksk-25-2',
   'мбу251': 'bu-25-1', 'мбуп251': 'bup-25-1',
@@ -79,7 +75,6 @@ ${GROUP_LIST.join(', ')}
 - Текст переноси посимвольно точно как в таблице, сохраняя дефисы, ё и орфографию — ничего не исправляй и не сокращай. Номера аудиторий, разбитые переносом строки ("21-" и "45а", "22-" и "211"), склей в одно значение ("21-45а", "22-211").
 - Ничего не выдумывай, пустые ячейки — пустая строка.`;
 
-// Римские цифры и обычные числа -> 1..6
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6 };
 
 const pairNum = (x) => {
@@ -94,7 +89,6 @@ const pairNum = (x) => {
   return n >= 1 && n <= 6 ? n : 0;
 };
 
-// ---------- Справочник преподавателей ----------
 const TEACHERS = [
   'Афанасьева Л.В.', 'Борисова М.В.', 'Брохоцкая Е.М.',
   'Бухарова Н.А.', 'Верхозин А.Д.', 'Витт Т.Л.',
@@ -261,7 +255,6 @@ const fixLesson = (l, warns, where) => {
   };
 };
 
-// ---------- Вызов модели ----------
 const ROW_SCHEMA = {
   type: 'object',
   properties: {
@@ -323,7 +316,6 @@ async function callModel(image, mt, extra, structured) {
     };
   }
 
-  // Через релей (GEMINI_BASE_URL) или напрямую в Google.
   const reqHeaders = {
     'content-type': 'application/json',
     'x-goog-api-key': process.env.GEMINI_API_KEY
@@ -350,7 +342,6 @@ async function callModel(image, mt, extra, structured) {
     }
   );
 
-  // Читаем ответ как текст, чтобы не терять ошибки при не-JSON ответе.
   const raw = await r.text();
   let data;
 

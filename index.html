@@ -16,16 +16,13 @@
   <meta name="apple-mobile-web-app-title" content="Расписание">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23db2777'/%3E%3Cpath d='M9 12h14M9 17h14M9 22h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <!-- Веб-приложение (PWA): установка на экран «Домой» на iPhone и в браузерах -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <script src="app-pwa.js" defer></script>
-  <!-- Android-приложение: адрес API, проверка обновлений, кнопка «Назад» (в браузере ничего не делают) -->
   <script src="app-config.js"></script>
   <script src="app-update.js" defer></script>
   <script src="app-notify.js" defer></script>
   <script>
-    /* Применяем сохранённые настройки до первой отрисовки, чтобы не было мигания */
     (function () {
       var r = document.documentElement, t = 'lantern', g = 'on', it = 'on', f = 'md', m = 'on', c = 'off', te = 'on', ro = 'on', ff = 'custom';
       try {
@@ -59,9 +56,6 @@
       font-display: swap;
     }
 
-    /* =====================================================
-       Токены и темы
-       ===================================================== */
     :root {
       --font: 'SF Pro Expanded', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --ease: cubic-bezier(.16, 1, .3, 1);
@@ -70,12 +64,10 @@
       --sal: env(safe-area-inset-left, 0px);
       --sar: env(safe-area-inset-right, 0px);
 
-      /* sakura (по умолчанию) */
       --bg: 16 7 14; --bg2: 84 20 58; --surface: 34 16 28; --text: 255 240 246;
       --accent: 244 114 182; --accent2: 225 29 72; --strong: 219 39 119;
       --glow1: 244 114 182; --glow2: 192 132 252; --shadow: 15 3 10;
 
-      /* общее для тёмных тем */
       --g1: 255 255 255 / .085; --g2: 255 255 255 / .028;
       --line: 255 255 255 / .11;
       --warn: 251 191 36; --bad: 251 113 133; --ok: 74 222 128;
@@ -93,7 +85,6 @@
     html[data-theme="cloud"]    { --bg: 236 240 252; --bg2: 205 216 255; --surface: 255 255 255; --text: 30 27 46;  --accent: 79 70 229;  --accent2: 139 92 246; --strong: 99 102 241; --glow1: 129 140 248; --glow2: 244 114 182; --shadow: 80 90 140; }
     html[data-theme="peach"]    { --bg: 255 246 240; --bg2: 255 214 186; --surface: 255 255 255; --text: 62 33 22;  --accent: 194 65 12;  --accent2: 219 39 119; --strong: 234 88 12; --glow1: 251 146 60;  --glow2: 244 114 182; --shadow: 160 90 50; }
     html[data-theme="mint"]     { --bg: 235 250 244; --bg2: 178 238 214; --surface: 255 255 255; --text: 8 47 38;   --accent: 4 120 87;   --accent2: 13 148 136; --strong: 5 140 100; --glow1: 52 211 153;  --glow2: 56 189 248;  --shadow: 40 110 90; }
-    /* Общие правила для светлых тем */
     html[data-theme="cloud"], html[data-theme="peach"], html[data-theme="mint"] {
       --g1: 255 255 255 / .8; --g2: 255 255 255 / .52;
       --line: 60 60 90 / .13;
@@ -105,15 +96,8 @@
     html[data-fs="sm"] { font-size: 14.5px; }
     html[data-fs="lg"] { font-size: 17.5px; }
 
-    /* =====================================================
-       Новый дизайн v3 — чистая «карточная» типографика,
-       акцентные полосы состояний, мягкое стекло
-       ===================================================== */
     :root { --r-lg: 1.25rem; --r-md: .95rem; --r-sm: .7rem; }
 
-    /* =====================================================
-       База
-       ===================================================== */
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; }
     html { font-size: 16px; -webkit-text-size-adjust: 100%; background: rgb(var(--bg)); scroll-behavior: smooth; }
@@ -141,7 +125,6 @@
     ::-webkit-scrollbar-thumb { background: rgb(var(--text) / .18); border-radius: 9999px; }
     ::-webkit-scrollbar-track { background: transparent; }
 
-    /* Фон: мягкое свечение + тонкая точечная сетка */
     .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
       background: radial-gradient(80% 55% at 12% -10%, rgb(var(--bg2) / .7), transparent 70%), radial-gradient(65% 45% at 100% 108%, rgb(var(--bg2) / .4), transparent 72%); }
     .bg::after { content: ""; position: absolute; inset: 0;
@@ -153,7 +136,6 @@
     @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(3rem, 2.5rem, 0) scale(1.1); } }
     html[data-glass="off"] .blob, html[data-glass="off"] .bg::after { display: none; }
 
-    /* Поверхности */
     .surface {
       background: linear-gradient(160deg, rgb(var(--g1)), rgb(var(--g2)));
       border: 1px solid rgb(var(--line));
@@ -167,9 +149,6 @@
       -webkit-backdrop-filter: none; backdrop-filter: none;
     }
 
-    /* =====================================================
-       Каркас
-       ===================================================== */
     .app {
       position: relative; z-index: 1;
       width: 100%; max-width: 44rem; margin: 0 auto;
@@ -200,9 +179,6 @@
       .week .wk { display: none; }
     }
 
-    /* =====================================================
-       Шапка
-       ===================================================== */
     .brand { display: flex; align-items: center; gap: .75rem; padding: .15rem .1rem 0; }
     .brand-text { flex: 1; min-width: 0; }
     .eyebrow { display: block; font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent)); }
@@ -223,7 +199,6 @@
     }
     .icon-btn:active, .group-btn:active, .day:active, .week button:active, .today-btn:active { transform: scale(.96); }
     .icon-btn .ico { width: 1.25rem; height: 1.25rem; }
-    /* Статус недели дублирует переключатель — оставлен только для экранных читалок */
     .status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .pulse { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: rgb(var(--accent)); flex: none; }
     .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgb(var(--accent)); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
@@ -233,7 +208,6 @@
       .swap:hover { background: rgb(var(--accent) / .16); border-color: rgb(var(--accent) / .4); }
     }
 
-    /* Переключатель недели */
     .week { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: .25rem; border-radius: 9999px; }
     .week-thumb {
       position: absolute; top: .25rem; bottom: .25rem; left: .25rem; width: calc(50% - .25rem);
@@ -251,7 +225,6 @@
     .live { width: .45rem; height: .45rem; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent)); flex: none; }
     .week button[aria-pressed="true"] .live { background: #fff; box-shadow: 0 0 8px rgb(255 255 255 / .8); }
 
-    /* Дни недели */
     .days {
       position: sticky; top: calc(.4rem + var(--sat)); z-index: 30;
       display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .25rem;
@@ -307,9 +280,6 @@
       .day-flag { order: 2; width: .5rem; height: .5rem; margin: 0 .2rem 0 0; }
     }
 
-    /* =====================================================
-       Основная колонка
-       ===================================================== */
     .dayhead { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; padding: .3rem .2rem 0; }
     .dayhead h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; font-size: 1.75rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
     .dayhead .sub { margin-top: .25rem; font-size: .84rem; color: rgb(var(--text) / .6); }
@@ -339,7 +309,6 @@
     }
     .note .ico { width: 1.1rem; height: 1.1rem; }
 
-    /* Баннер «сейчас / дальше» */
     .hero {
       display: flex; align-items: center; gap: .9rem; padding: .95rem 1.05rem; border-radius: var(--r-lg);
       background: linear-gradient(135deg, rgb(var(--strong) / .3), rgb(var(--accent2) / .08));
@@ -357,9 +326,6 @@
     .hero-line { font-size: .88rem; font-weight: 600; color: rgb(var(--text) / .85); }
     .hero-line b { color: rgb(var(--accent)); font-weight: 800; }
 
-    /* =====================================================
-       Таймлайн пар
-       ===================================================== */
     .timeline { display: flex; flex-direction: column; }
     .timeline.anim .pair, .timeline.anim .gap-row, .timeline.anim .empty { animation: rise .65s var(--ease) backwards; animation-delay: calc(min(var(--i, 0), 6) * 45ms); }
     @keyframes rise { from { opacity: 0; transform: translate3d(var(--dx, 0px), 14px, 0); } to { opacity: 1; transform: none; } }
@@ -428,9 +394,6 @@
     html[data-compact="on"] .sub-row { padding: .3rem .5rem; font-size: .76rem; }
     html[data-compact="on"] .pair-name { font-size: .95rem; }
 
-    /* =====================================================
-       Оверлеи: настройки и выбор группы
-       ===================================================== */
     .overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; }
     .overlay.open { display: flex; }
     .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .58); animation: fade .25s ease; }
@@ -486,7 +449,6 @@
     .btn-ghost { color: rgb(var(--text) / .65); }
     @media (hover: hover) { .btn:not(.btn-primary):hover { background: rgb(var(--text) / .12); } }
 
-    /* Выбор группы */
     .gm-sheet { max-width: 28rem; padding-top: .6rem; }
     .gm-head { text-align: center; padding: .6rem 0 1.2rem; }
     .gm-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; margin-top: .3rem; }
@@ -506,9 +468,6 @@
     .gm-badge { flex: none; font-size: .7rem; font-weight: 700; padding: .2rem .65rem; border-radius: 9999px; color: rgb(var(--accent)); background: rgb(var(--accent) / .15); border: 1px solid rgb(var(--accent) / .4); }
     @media (hover: hover) { .gm-btn:hover { border-color: rgb(var(--accent) / .55); transform: translateY(-1px); } .gm-btn:hover::before { opacity: .6; } }
 
-    /* =====================================================
-       Режимы и адаптация
-       ===================================================== */
     html[data-motion="off"] .blob, html[data-motion="off"] .pulse::after, html[data-motion="off"] .badge-live i { animation: none; }
     html[data-motion="off"] .timeline.anim .pair, html[data-motion="off"] .timeline.anim .gap-row, html[data-motion="off"] .timeline.anim .empty,
     html[data-motion="off"] .sheet, html[data-motion="off"] .scrim { animation: none; }
@@ -529,7 +488,6 @@
     @media (max-height: 480px) and (orientation: landscape) {
       .days { position: static; }
     }
-    /* Производительность на телефонах: меньше дорогих эффектов размытия */
     @media (max-width: 700px), (hover: none) and (pointer: coarse) {
       .surface { -webkit-backdrop-filter: blur(10px) saturate(125%); backdrop-filter: blur(10px) saturate(125%); }
       html[data-glass="on"] .scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -542,7 +500,6 @@
       .surface { background: #fff; box-shadow: none; border-color: #bbb; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
   
-/* Меню скачивания приложения — цвета берутся из активной темы сайта */
 .download-app-trigger {
   display: flex;
   align-items: center;
@@ -653,15 +610,8 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
 }
 
 
-    /* =====================================================
-       Lantern: кинематографичный стиль (заставка, наклонные панели)
-       ===================================================== */
     html[data-theme="lantern"] { --bg: 6 14 26; --bg2: 22 66 110; --surface: 14 26 44; --text: 236 245 250; --accent: 255 196 112; --accent2: 138 92 52; --strong: 176 116 62; --glow1: 255 176 80; --glow2: 60 150 220; --shadow: 2 6 14; }
 
-    /* =====================================================
-       Главный экран = выбор группы на фоне колледжа
-       Анимация входа запускается нажатием на группу (не прокруткой)
-       ===================================================== */
     #group-menu { --text: 236 245 250; --line: 255 255 255 / .16; --accent: 255 196 112; --strong: 176 116 62; --accent2: 138 92 52;
       color-scheme: dark; color: #fff; z-index: 2000; padding: 0; align-items: stretch; justify-content: stretch; background: rgb(6 14 26); overflow: hidden;
       transition: opacity .6s ease; }
@@ -703,7 +653,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       #group-menu .gm-head { align-self: flex-start; max-width: 36rem; }
       .gm-word { font-size: 6.4vw; }
       .gm-pick { width: 23rem; flex: none; }
-      /* На ПК все группы курса видны сразу: компактные строки «группа · специальность» */
       #group-menu .gm-list { max-height: calc(100vh - 12rem); max-height: calc(100dvh - 12rem); gap: .3rem; }
       #group-menu .gm-btn { padding: .3rem .9rem .3rem 1.05rem; border-radius: .8rem; }
       #group-menu .gm-btn > span:first-child { display: flex; align-items: baseline; gap: .6rem; min-width: 0; }
@@ -714,25 +663,20 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       #group-menu .gm-sheet { flex-direction: row; align-items: center; gap: 1.5rem; }
       .gm-word { font-size: 9vw; } .gm-pick { width: 22rem; flex: none; } #group-menu .gm-list { max-height: 50dvh; }
     }
-    /* Открытие экрана выбора: плавное появление с лёгким отдалением фото */
     #group-menu.is-opening { opacity: 0; }
     #group-menu.is-opening .gm-zoom { transform: scale(1.06); }
     #group-menu.is-opening .gm-sheet { opacity: 0; transform: translateY(12px); transition-delay: 0s; }
-    /* Вход в расписание: экран выбора мягко растворяется, расписание плавно появляется */
     #group-menu.is-entering { pointer-events: none; opacity: 0; transition: opacity .5s ease .1s; }
     #group-menu.is-entering .gm-zoom { transform: scale(1.06); transition: transform .7s ease-out; }
     #group-menu.is-entering .gm-sheet { opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .4s ease; }
     html[data-motion="off"] .gm-photo { animation: none; }
     @media (prefers-reduced-motion: reduce) { .gm-photo { animation: none; } }
-    /* Само расписание проявляется под растворяющимся экраном выбора */
     .app { transition: opacity .6s ease, transform .9s var(--ease); }
     html.gm-open .app { opacity: 0; transform: scale(1.035) translateY(10px); }
-    /* Расписание плавно проявляется под растворяющимся экраном выбора */
     @keyframes gm-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
     html.gm-entering .app { opacity: 1; transform: none; transition: none; animation: gm-in .55s ease .15s both; }
 
     .gm-note { margin: .7rem .2rem 0; font-size: .7rem; line-height: 1.4; color: rgb(255 255 255 / .72); text-align: center; flex: none; }
-    /* Читаемость подписей на светлом фото: тень у текста и затемнение слева на ПК */
     #group-menu .gm-title, #group-menu .gm-sub, #group-menu .eyebrow { text-shadow: 0 1px 2px rgb(0 0 0 / .65), 0 2px 18px rgb(0 0 0 / .7); }
     #group-menu .gm-sub { color: #fff; }
     @media (min-aspect-ratio: 1/1) and (min-width: 900px) {
@@ -740,7 +684,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
         linear-gradient(90deg, rgb(6 14 26 / .82) 0%, rgb(6 14 26 / .5) 34%, rgb(6 14 26 / .08) 60%, rgb(6 14 26 / .3) 100%),
         linear-gradient(180deg, rgb(6 14 26 / .45) 0%, rgb(6 14 26 / 0) 30%, rgb(6 14 26 / .6) 100%); }
     }
-    /* Телефон: карточки групп компактнее, в списке видно больше, внизу плавное затухание как подсказка прокрутки */
     @media (max-aspect-ratio: 1/1) {
       #group-menu .gm-list { max-height: 36vh; max-height: 36dvh;
         -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 1.6rem), transparent 100%); mask-image: linear-gradient(180deg, #000 calc(100% - 1.6rem), transparent 100%);
@@ -749,15 +692,11 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       #group-menu .gm-name { font-size: 1.05rem; }
       #group-menu .gm-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: .78rem; }
     }
-    /* Запасной фон, пока фото грузится или не загрузилось (медленная сеть, офлайн) */
     .gm-stage { background: radial-gradient(120% 80% at 50% 78%, rgb(40 90 140 / .55) 0%, rgb(14 30 52) 55%, rgb(6 14 26) 100%); }
-    /* Без «жидкого стекла» панель плотная и без размытия: легче для слабых телефонов */
     html[data-glass="off"] .gm-pick { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(8 18 34 / .92); }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gm-pick { background: rgb(8 18 34 / .88); } }
-    /* Фокус с клавиатуры виден на тёмном фоне главного экрана */
     #group-menu .gm-btn:focus-visible, #group-menu .seg button:focus-visible { outline: 2px solid rgb(255 214 150); outline-offset: 2px; }
 
-    /* Наклонные панели вместо плоской шапки дня */
     .dayhead { position: relative; align-items: center; padding: .95rem 2.2rem .95rem 1.2rem; gap: .4rem; color: #fff; border-radius: .35rem 0 0 .35rem;
       background: linear-gradient(105deg, rgb(var(--accent2)) 0%, rgb(var(--strong)) 100%);
       clip-path: polygon(0 0, 100% 0, calc(100% - 1.9rem) 100%, 0 100%);
@@ -775,17 +714,13 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     .week-thumb { border-radius: .45rem; clip-path: polygon(0 0, 100% 0, calc(100% - .55rem) 100%, 0 100%); will-change: transform, clip-path;
       transition: transform .5s cubic-bezier(.45, .05, .15, 1), clip-path .5s cubic-bezier(.45, .05, .15, 1); }
     .week button { transition: color .3s ease .1s, transform .2s var(--ease); }
-    /* Нижняя неделя: косой срез с левой стороны, параллельно срезу верхней, правый край прямой */
     .week[data-week="bottom"] .week-thumb { clip-path: polygon(.55rem 0, 100% 0, 100% 100%, 0 100%); }
     .week button { border-radius: .45rem; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
     @media (max-width: 480px) { .week .wk { display: none; } }
-    /* ===== Полировка интерфейса: плотность и удобство, темы не затронуты ===== */
     button, [role="button"], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    /* Кнопка «Скачать приложение»: тоньше и спокойнее, не спорит с расписанием */
     .download-app-trigger { margin-top: .6rem; padding: 9px 14px; border-radius: 14px; font-size: .86rem; font-weight: 700;
       box-shadow: none; background: rgb(var(--accent) / .09); border-color: rgb(var(--accent) / .26); }
     .download-app-trigger svg { width: 18px; height: 18px; }
-    /* Преподаватель и аудитория чаще помещаются в одну строку, карточки пар ниже */
     .chip { padding: .2rem .5rem; font-size: .74rem; gap: .3rem; }
     .meta { gap: .3rem; margin-top: .55rem; }
     .pair-card { padding: .75rem .9rem .8rem 1.05rem; }
@@ -795,7 +730,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       .hero { padding: .8rem .95rem; gap: .8rem; }
       .hero-ico { width: 2.4rem; height: 2.4rem; }
     }
-    /* Смена недели: даты и подписи дней мягко проявляются слева направо */
     @keyframes day-swap { from { opacity: .2; transform: translate3d(0, 5px, 0); } to { opacity: 1; transform: none; } }
     #days-nav.week-swap .day-date, #days-nav.week-swap .day-sub { animation: day-swap .4s cubic-bezier(.2, .8, .2, 1) backwards; }
     #days-nav.week-swap .day:nth-child(2) :is(.day-date, .day-sub) { animation-delay: 35ms; }
@@ -805,26 +739,21 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     #days-nav.week-swap .day:nth-child(6) :is(.day-date, .day-sub) { animation-delay: 175ms; }
     html[data-motion="off"] #days-nav.week-swap *, html[data-reduced="1"] #days-nav.week-swap * { animation: none !important; }
     @media (prefers-reduced-motion: reduce) { #days-nav.week-swap * { animation: none !important; } .week-thumb { transition-duration: .01s; } }
-    /* Настройки: темы в три колонки, меньше прокрутки */
     .theme-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
     .theme-card { padding: .35rem .35rem .5rem; gap: .3rem; }
     .theme-preview { height: 2.9rem; border-radius: .6rem; }
-    /* «Как в системе» — широкая плитка в первой строке, дальше ровные тройки */
     .theme-card[data-theme-id="auto"] { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: .75rem; padding: .4rem .7rem .4rem .4rem; }
     .theme-card[data-theme-id="auto"] .theme-preview { flex: 0 0 34%; }
-    /* Подпись внизу не рвёт ссылку на две строки */
     .foot { text-wrap: balance; }
     .foot a { white-space: nowrap; }
   </style>
 </head>
 <body>
-<!-- Заставка при входе: показывается только внутри Android-приложения (Capacitor) -->
 <style id="app-splash-css">
 #app-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4.5vh,30px);
   background:radial-gradient(120% 90% at 50% 40%,rgb(var(--bg2)/.6),rgb(var(--bg)) 64%),rgb(var(--bg));
   transition:opacity .45s ease;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 #app-splash[hidden]{display:none}
-/* Системная заставка Android — однотонный #10070e. Плавно переходим от него к цвету темы, без вспышки. */
 #app-splash::before{content:'';position:absolute;inset:0;background:#10070e;opacity:1;pointer-events:none;animation:sp-cover .5s ease-out .05s forwards}
 @keyframes sp-cover{to{opacity:0}}
 #app-splash.is-leaving{opacity:0;pointer-events:none}
@@ -946,7 +875,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
   </div>
 
 
-  <!-- Меню скачивания приложения -->
   <div id="download-app-overlay" class="download-overlay" role="dialog" aria-modal="true" aria-labelledby="download-app-title" aria-hidden="true">
     <div class="download-scrim" data-download-close></div>
     <section class="download-panel" role="document">
@@ -994,7 +922,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     </section>
   </div>
 
-  <!-- Главный экран: выбор группы на фоне колледжа -->
   <div id="group-menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="group-menu-title">
     <div id="group-scrim" class="scrim"></div>
     <div class="gm-stage" aria-hidden="true">
@@ -1019,7 +946,6 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     </div>
   </div>
 
-  <!-- Настройки -->
   <div id="settings-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div id="settings-backdrop" class="scrim"></div>
     <div class="sheet">
@@ -3747,12 +3673,7 @@ const SCHEDULE_KSK_24_3 = {
     };
 
 
-    // ===== Группы =====
-    // Чтобы меню выбора показывалось при каждом открытии сайта, поставьте true.
     const ALWAYS_SHOW_MENU = false;
-    // Чтобы добавить группу: 1) объявите расписание выше (const SCHEDULE_xxx = {top:{}, bottom:{}}),
-    // 2) добавьте строку сюда, 3) добавьте её же в api/parse.js (GROUPS), чтобы отслеживались замены.
-    // id должен совпадать с id в api/parse.js. course: 1, 2 или 3 — в каком курсе показывать группу в меню.
     const SPEC_KSK = 'Компьютерные системы и комплексы';
     const SPEC_BU = 'Бухгалтерский учёт';
     const SPEC_ISPR = 'Информационные системы и программирование';
@@ -3804,7 +3725,6 @@ const SCHEDULE_KSK_24_3 = {
     ];
 
 
-    // ===== Утилиты =====
     const $ = (id) => document.getElementById(id);
     const pad = (n) => String(n).padStart(2, '0');
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3832,7 +3752,6 @@ const SCHEDULE_KSK_24_3 = {
     };
     const svg = (name) => `<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
 
-    // ===== Замены =====
     let REPL = {};
     let replVer = 0;
     let replLoadedAt = 0;
@@ -3855,8 +3774,6 @@ const SCHEDULE_KSK_24_3 = {
     let realTodayIndex = -1;
     let realWeekType = "top";
 
-    // Опорная точка: неделя, начинающаяся в понедельник 26.10.2026, — верхняя.
-    // Дальше недели чередуются: верхняя, нижняя, верхняя, ... (смена в понедельник).
     const ANCHOR_MONDAY = new Date(2026, 9, 26);
 
     function getWeekType(d) {
@@ -3882,8 +3799,6 @@ const SCHEDULE_KSK_24_3 = {
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }
 
-    // sub: 0 — изменение всей пары, 1/2 — только этой подгруппы.
-    // Точечные изменения складываются в p.subs и не затрагивают остальных студентов пары.
     function getPairs(week, day) {
       const out = ((scheduleData[week] || {})[day] || []).map((p) => ({ ...p }));
       const rows = ((REPL[dateFor(week, day)] || {})[currentGroupId]) || [];
@@ -3891,7 +3806,7 @@ const SCHEDULE_KSK_24_3 = {
       const locate = (pairNum) => {
         const i = out.findIndex((p) => p.num === pairNum);
         if (i >= 0) return i;
-        if (!PAIR_TIMES[pairNum]) return -1; // неизвестный номер пары — игнорируем
+        if (!PAIR_TIMES[pairNum]) return -1;
         return out.push({ ...PAIR_TIMES[pairNum], num: pairNum, name: '', teacher: '', room: '' }) - 1;
       };
 
@@ -3905,7 +3820,6 @@ const SCHEDULE_KSK_24_3 = {
           if (!r.to) { p.cancelled = true; p.subs = []; return; }
           Object.assign(p, {
             name: r.to.subject, teacher: r.to.teacher || '',
-            // Если в листе замен аудитория не указана — оставляем аудиторию из основного расписания
             room: r.to.room ? 'ауд. ' + String(r.to.room).replace(/^ауд\.?\s*/i, '') : (p.room || ''),
             replaced: true, cancelled: false, subs: [],
           });
@@ -3926,7 +3840,6 @@ const SCHEDULE_KSK_24_3 = {
 
       out.forEach((p) => {
         if (!p.subs || !p.subs.length) return;
-        // Пара гаснет целиком, только если отменены обе подгруппы явно.
         const both = p.subs.some((s) => s.sub === 1) && p.subs.some((s) => s.sub === 2);
         if (both && p.subs.every((s) => s.cancelled)) { p.cancelled = true; p.replaced = false; return; }
         p.subCancelled = p.subs.some((s) => s.cancelled);
@@ -3936,12 +3849,10 @@ const SCHEDULE_KSK_24_3 = {
       return out.sort((a, b) => a.num - b.num);
     }
 
-    // У пары без строки в базовом расписании названия нет — подставляем понятную подпись.
     const pairTitle = (p) => p.name || (p.subs && p.subs.length ? 'Пара по подгруппам' : '');
 
     let replacementsRequest = null;
     async function loadReplacements() {
-      // Не запускаем одинаковые запросы параллельно и не тратим трафик в фоне.
       if (document.hidden) return;
       if (replacementsRequest) return replacementsRequest;
       replacementsRequest = (async () => {
@@ -3967,7 +3878,6 @@ const SCHEDULE_KSK_24_3 = {
           renderSchedule(false);
           try { if (window.replNotify) window.replNotify(REPL, currentGroupId, settings.notify); } catch (e) {}
         } catch (error) {
-          // При временной ошибке сохраняем последние успешно загруженные замены.
           console.warn('Не удалось обновить замены расписания:', error);
         } finally {
           replacementsRequest = null;
@@ -3976,11 +3886,10 @@ const SCHEDULE_KSK_24_3 = {
       return replacementsRequest;
     }
 
-    // ===== Текущее время =====
     function nowTarget() {
       const now = new Date(), wt = getWeekType(now), dow = now.getDay();
       if (dow >= 1 && dow <= 6) return { week: wt, day: days[dow - 1] };
-      return { week: wt === 'top' ? 'bottom' : 'top', day: days[0] }; // воскресенье: показываем следующую неделю
+      return { week: wt === 'top' ? 'bottom' : 'top', day: days[0] };
     }
     function refreshReal() {
       const now = new Date();
@@ -3996,7 +3905,6 @@ const SCHEDULE_KSK_24_3 = {
       $("dot-bottom").classList.toggle("hidden", realWeekType !== "bottom");
     }
 
-    // ===== Навигация =====
     function initDaysNav() {
       const nav = $("days-nav");
       nav.innerHTML = days.map((day, i) => `
@@ -4015,7 +3923,6 @@ const SCHEDULE_KSK_24_3 = {
         const day = days[i];
         const d = dateObjFor(currentWeek, day);
         const pairs = getPairs(currentWeek, day);
-        // Один проход вместо отдельных filter()/some() по одному и тому же массиву.
         let n = 0, changed = false;
         for (const pair of pairs) {
           if (!pair.cancelled) n++;
@@ -4043,7 +3950,6 @@ const SCHEDULE_KSK_24_3 = {
     }
     function setWeek(week) {
       if (week === currentWeek) return goTo(week, currentDay, 0);
-      // Содержимое выезжает с той стороны, куда уехал ползунок недели
       goTo(week, currentDay, week === 'bottom' ? 1 : -1);
       const nav = $('days-nav');
       nav.classList.remove('week-swap'); void nav.offsetWidth; nav.classList.add('week-swap');
@@ -4057,7 +3963,6 @@ const SCHEDULE_KSK_24_3 = {
     }
     function goToday() { const t = nowTarget(); goTo(t.week, t.day, 0, true); }
 
-    // ===== Отрисовка =====
     let lastSig = '';
     function heroHtml(pairs, nowMin) {
       const act = pairs.filter((p) => !p.cancelled && p.start && p.end);
@@ -4087,7 +3992,6 @@ const SCHEDULE_KSK_24_3 = {
       const nowMin = now.getHours() * 60 + now.getMinutes();
       const isToday = realTodayIndex >= 0 && days[realTodayIndex] === currentDay && currentWeek === realWeekType;
       const pairs = getPairs(currentWeek, currentDay);
-      // Считаем статистику одним проходом, не создавая два промежуточных массива.
       let active = 0, changed = 0;
       for (const pair of pairs) {
         if (!pair.cancelled) active++;
@@ -4104,7 +4008,6 @@ const SCHEDULE_KSK_24_3 = {
       const target = nowTarget();
       const showToday = currentWeek !== target.week || currentDay !== target.day;
 
-      // Следующая пара (для подсветки)
       let nextNum = -1;
       if (isToday) {
         const nx = pairs.find((p) => !p.cancelled && p.start && toMin(p.start) > nowMin);
@@ -4126,7 +4029,6 @@ const SCHEDULE_KSK_24_3 = {
           const ongoing = isToday && !it.cancelled && it.start && nowMin >= toMin(it.start) && nowMin < toMin(it.end);
           const past = isToday && it.end && nowMin >= toMin(it.end);
           const subs = it.cancelled ? [] : (it.subs || []);
-          // Собираем статусы подгрупп за один проход, без двух временных массивов.
           const cancelledSubs = [], activeSubs = [];
           for (const sub of subs) {
             (sub.cancelled ? cancelledSubs : activeSubs).push(`п/г ${sub.sub}`);
@@ -4195,7 +4097,6 @@ const SCHEDULE_KSK_24_3 = {
       container.innerHTML = listHtml;
     }
 
-    // ===== Настройки =====
     const THEMES = [
       { id: 'auto',     name: 'Как в системе', bg: '#0d060a', c1: '#f472b6', c2: '#6366f1', auto: true },
       { id: 'lantern',  name: 'Фонарь',   bg: '#060e1a', c1: '#ffc470', c2: '#8a5c34' },
@@ -4265,7 +4166,6 @@ const SCHEDULE_KSK_24_3 = {
       }));
     }
 
-    // ===== Оверлеи =====
     function setBackgroundInert(on) {
       const app = $('app');
       if (on) app.setAttribute('inert', ''); else app.removeAttribute('inert');
@@ -4307,7 +4207,6 @@ const SCHEDULE_KSK_24_3 = {
       document.querySelectorAll('.switch[data-setting]').forEach((sw) => sw.addEventListener('click', () => {
         const k = sw.dataset.setting; settings[k] = !settings[k]; saveSettings(); applySettings();
       }));
-      // Уведомления о заменах: при включении просим разрешение и запоминаем текущие замены, чтобы не слать старые.
       const notifySwitch = $('notify-switch');
       if (notifySwitch) {
         if (!(window.replNotifySupported && window.replNotifySupported())) {
@@ -4327,7 +4226,6 @@ const SCHEDULE_KSK_24_3 = {
       $('settings-reset').addEventListener('click', () => { settings = { ...DEFAULT_SETTINGS }; saveSettings(); applySettings(); });
     }
 
-    // ===== Выбор группы =====
     const GROUP_KEY = 'ksk-group';
     function loadGroupId() {
       try { const id = localStorage.getItem(GROUP_KEY); return GROUPS.some((g) => g.id === id) ? id : null; } catch (e) { return null; }
@@ -4344,7 +4242,6 @@ const SCHEDULE_KSK_24_3 = {
       document.title = 'Расписание | ' + g.name;
       lastSig = '';
     }
-    // Курс, который сейчас открыт в меню (1 или 2)
     let menuCourse = 2;
     function renderGroupMenu() {
       const list = $('group-list');
@@ -4354,7 +4251,6 @@ const SCHEDULE_KSK_24_3 = {
         list.innerHTML = `<p class="gm-empty">Расписание ${menuCourse} курса пока не добавлено.</p>`;
         return;
       }
-      // «Текущая» только у реально сохранённой группы (при первом входе её ещё нет)
       const savedId = loadGroupId();
       list.innerHTML = items.map((g) => `
         <button type="button" class="gm-btn ${g.id === savedId ? 'current' : ''}" data-group-id="${g.id}">
@@ -4367,7 +4263,6 @@ const SCHEDULE_KSK_24_3 = {
       lastFocus = document.activeElement;
       const cur = GROUPS.find((g) => g.id === currentGroupId);
       menuCourse = cur ? cur.course : 2;
-      // Первый вход (или включён «Спрашивать группу при входе») — вопрос, иначе — замена группы
       const asking = !loadGroupId() || settings.askGroup;
       $('group-menu-title').textContent = asking ? 'Какая у тебя группа?' : 'Заменить группу';
       $('gm-sub').textContent = asking ? 'Выбери курс и группу — выбор запомнится на этом устройстве' : 'Выбери новую группу — прежняя заменится';
@@ -4379,7 +4274,6 @@ const SCHEDULE_KSK_24_3 = {
       document.documentElement.classList.add('gm-open', 'modal-open');
       setBackgroundInert(true);
       if (!wasOpen && menuAnimated()) {
-        // Плавное открытие: стартуем «от двери» и отпускаем на следующих кадрах
         menu.classList.remove('is-entering');
         menu.classList.add('is-opening');
         setDoorOrigin();
@@ -4387,7 +4281,6 @@ const SCHEDULE_KSK_24_3 = {
         requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('is-opening')));
       }
       const first = document.querySelector('#group-list .gm-btn') || document.querySelector('#course-seg button[aria-pressed="true"]');
-      // Пока группа не выбрана, фокус на заголовке, чтобы ни одна группа не выглядела выбранной
       if (!loadGroupId()) $('group-menu-title').focus();
       else if (first) first.focus();
     }
@@ -4402,7 +4295,6 @@ const SCHEDULE_KSK_24_3 = {
       setBackgroundInert(false);
       if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
     }
-    // Точка, к которой «приближается» камера: дверь колледжа на фото (500, 540 из 1000×667)
     function setDoorOrigin() {
       const menu = $('group-menu'), img = menu.querySelector('.gm-photo');
       const W = menu.clientWidth, H = menu.clientHeight;
@@ -4414,7 +4306,6 @@ const SCHEDULE_KSK_24_3 = {
       menu.style.setProperty('--oy', y.toFixed(0) + 'px');
     }
     let entering = false;
-    // Закрытие без выбора (Esc): экран плавно растворяется, расписание проявляется
     function closeGroupMenuSoft() {
       const menu = $('group-menu');
       if (!menuAnimated() || entering) { hideGroupMenu(); return; }
@@ -4438,12 +4329,10 @@ const SCHEDULE_KSK_24_3 = {
       document.documentElement.classList.add('gm-entering');
       document.activeElement && document.activeElement.blur && document.activeElement.blur();
       menu.classList.add('is-entering');
-      // Экран выбора убираем, когда он уже прозрачен; класс каскада держим, пока не доиграют все анимации
       setTimeout(() => { hideGroupMenu(true); entering = false; }, 750);
       setTimeout(() => { document.documentElement.classList.remove('gm-entering'); }, 850);
     }
 
-    // ===== Запуск =====
     window.addEventListener('DOMContentLoaded', () => {
       initSettings();
       const savedGroup = loadGroupId();
@@ -4466,7 +4355,6 @@ const SCHEDULE_KSK_24_3 = {
       if (!savedGroup || ALWAYS_SHOW_MENU || settings.askGroup) showGroupMenu();
       else document.documentElement.classList.remove('gm-open');
 
-      // Клавиатура: Esc закрывает окна, стрелки листают дни
       document.addEventListener('keydown', (e) => {
         const settingsOpen = isOpen('settings-overlay'), groupOpen = isOpen('group-menu');
         if (e.key === 'Escape') {
@@ -4484,7 +4372,6 @@ const SCHEDULE_KSK_24_3 = {
         else if (e.key === 'ArrowLeft') stepDay(-1);
       });
 
-      // Свайпы по списку пар: влево — следующий день, вправо — предыдущий
       let sx = 0, sy = 0, st = 0;
       const area = $('main-area');
       area.addEventListener('touchstart', (e) => {
@@ -4497,7 +4384,6 @@ const SCHEDULE_KSK_24_3 = {
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700) stepDay(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Минутный тик: статус пары, прогресс, смена дня и недели
       const tick = () => {
         const pw = realWeekType, pd = realTodayIndex;
         refreshReal();
@@ -4514,14 +4400,12 @@ const SCHEDULE_KSK_24_3 = {
     });
   </script>
   <script>
-  // Ненавязчивое уведомление о технических работах из админ-панели.
   (function () {
     'use strict';
     var noticeId = 'site-maintenance-notice';
     var noticeRequest = null;
 
     async function refreshSiteNotice() {
-      // Не опрашиваем API, пока вкладка скрыта, и не дублируем запросы.
       if (document.hidden || noticeRequest) return;
       noticeRequest = (async function () {
         try {
@@ -4563,7 +4447,6 @@ const SCHEDULE_KSK_24_3 = {
           if (titleEl) titleEl.textContent = typeof notice.title === 'string' && notice.title.trim() ? notice.title : 'Временно не работает';
           if (subEl) subEl.textContent = typeof notice.sub === 'string' && notice.sub.trim() ? notice.sub : 'Ведутся технические работы. Загляните позже.';
         } catch (error) {
-          // Ошибка API не должна блокировать расписание.
           console.warn('Не удалось получить статус технических работ:', error);
         } finally {
           noticeRequest = null;
@@ -4590,7 +4473,6 @@ const SCHEDULE_KSK_24_3 = {
     (function () {
       var overlay = document.getElementById('download-app-overlay');
       var openButton = document.getElementById('download-app-trigger');
-      /* Внутри Android-приложения (Capacitor) кнопка «Скачать приложение» не нужна: убираем её вместе с меню. */
       var C = window.Capacitor;
       var inApp = !!C && (typeof C.isNativePlatform === 'function' ? C.isNativePlatform() : true);
       if (inApp) { if (overlay) overlay.remove(); if (openButton) openButton.remove(); return; }
@@ -4631,7 +4513,6 @@ const SCHEDULE_KSK_24_3 = {
   </script>
 
   <script>
-  /* Страховка: если экран выбора группы так и не открылся (ошибка скрипта), не оставляем расписание скрытым */
   (function () {
     function reveal() {
       var m = document.getElementById('group-menu');
@@ -4642,7 +4523,6 @@ const SCHEDULE_KSK_24_3 = {
   })();
   </script>
   <script>
-  /* Режим «Скоро»: true — поверх главного экрана лента и надпись, false — сайт работает как обычно */
   var SOON_MODE = false;
   (function () {
     var el = document.getElementById('soon');
