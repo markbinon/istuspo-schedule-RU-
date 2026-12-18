@@ -1,5 +1,5 @@
 
-var CACHE = 'schedule-v12';
+var CACHE = 'schedule-v13';
 
 var SHELL = [
   '/',

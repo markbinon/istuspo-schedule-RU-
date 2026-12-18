@@ -7,6 +7,7 @@
 - `index.html` — весь сайт: стили, данные расписаний групп и логика.
 - `app-config.js`, `app-pwa.js`, `app-update.js`, `app-notify.js` — подключение PWA, обновления и push-уведомления; `app-native.js` подгружается только в Android-приложении.
 - `sw.js`, `manifest.webmanifest`, `icons/` — service worker, манифест и иконки.
+- `liquid-glass.min.js` — эффект стеклянных кнопок (библиотека Liquid Glass, MIT); лицензии в `licenses/`. Подгружается, только если включено «Жидкое стекло».
 - `college.webp` — фото для экрана выбора группы.
 - `admin.html` — админка (замены, объявление на сайте, распознавание файлов).
 - `server.js` и `api/` — сервер на Express: `parse.js` (распознавание замен), `replacements.js`, `site-notice.js`, `_store.js` (Redis).

@@ -43,7 +43,7 @@
       if (r.classList.contains('gm-open')) {
         try { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = 'college.webp'; document.head.appendChild(pl); } catch (e) {}
       }
-      r.dataset.theme = t; r.dataset.intro = it; r.dataset.glass = g; r.dataset.fs = f; r.dataset.motion = m;
+      r.dataset.theme = t; r.dataset.intro = it; r.dataset.fx = g; r.dataset.fs = f; r.dataset.motion = m;
       r.dataset.compact = c; r.dataset.teachers = te; r.dataset.rooms = ro; r.dataset.ff = ff;
     })();
   </script>
@@ -134,7 +134,7 @@
     .blob-1 { width: 40rem; height: 40rem; top: -16rem; left: -14rem; background: radial-gradient(circle closest-side, rgb(var(--glow1) / .42), rgb(var(--glow1) / .1) 60%, transparent); }
     .blob-2 { width: 44rem; height: 44rem; bottom: -20rem; right: -16rem; background: radial-gradient(circle closest-side, rgb(var(--glow2) / .36), rgb(var(--glow2) / .09) 60%, transparent); animation-delay: -12s; }
     @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(3rem, 2.5rem, 0) scale(1.1); } }
-    html[data-glass="off"] .blob, html[data-glass="off"] .bg::after { display: none; }
+    html[data-fx="off"] .blob, html[data-fx="off"] .bg::after { display: none; }
 
     .surface {
       background: linear-gradient(160deg, rgb(var(--g1)), rgb(var(--g2)));
@@ -143,7 +143,7 @@
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       backdrop-filter: blur(16px) saturate(140%);
     }
-    html[data-glass="off"] .surface {
+    html[data-fx="off"] .surface {
       background: rgb(var(--surface));
       box-shadow: 0 1px 2px rgb(var(--shadow) / .25);
       -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -231,7 +231,7 @@
       padding: .3rem; border-radius: var(--r-lg);
       background: rgb(var(--bg) / .78);
     }
-    html[data-glass="off"] .days { background: rgb(var(--surface)); }
+    html[data-fx="off"] .days { background: rgb(var(--surface)); }
     .day {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .08rem;
       min-height: 3.7rem; padding: .45rem .1rem .5rem; border-radius: var(--r-md);
@@ -267,7 +267,7 @@
     }
     @media (min-width: 1024px) {
       .days { position: static; display: flex; flex-direction: column; gap: .2rem; padding: .45rem; background: linear-gradient(160deg, rgb(var(--g1)), rgb(var(--g2))); }
-      html[data-glass="off"] .days { background: rgb(var(--surface)); }
+      html[data-fx="off"] .days { background: rgb(var(--surface)); }
       .day { flex-direction: row; align-items: center; justify-content: flex-start; gap: .8rem; min-height: 0; padding: .5rem .7rem .5rem .5rem; text-align: left; border-radius: var(--r-md); }
       .day-text { display: flex; flex-direction: column; flex: 1; min-width: 0; order: 1; }
       .day-date { order: 0; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .8rem; background: rgb(var(--text) / .07); font-size: 1.05rem; flex: none; }
@@ -397,7 +397,7 @@
     .overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; }
     .overlay.open { display: flex; }
     .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .58); animation: fade .25s ease; }
-    html[data-glass="on"] .scrim { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    html[data-fx="on"] .scrim { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes sheet { from { transform: translateY(2rem); opacity: 0; } to { transform: none; opacity: 1; } }
     .sheet {
@@ -490,7 +490,7 @@
     }
     @media (max-width: 700px), (hover: none) and (pointer: coarse) {
       .surface { -webkit-backdrop-filter: blur(10px) saturate(125%); backdrop-filter: blur(10px) saturate(125%); }
-      html[data-glass="on"] .scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+      html[data-fx="on"] .scrim { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
       .blob { animation: none; will-change: auto; }
     }
     @media print {
@@ -693,7 +693,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       #group-menu .gm-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: .78rem; }
     }
     .gm-stage { background: radial-gradient(120% 80% at 50% 78%, rgb(40 90 140 / .55) 0%, rgb(14 30 52) 55%, rgb(6 14 26) 100%); }
-    html[data-glass="off"] .gm-pick { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(8 18 34 / .92); }
+    html[data-fx="off"] .gm-pick { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(8 18 34 / .92); }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gm-pick { background: rgb(8 18 34 / .88); } }
     #group-menu .gm-btn:focus-visible, #group-menu .seg button:focus-visible { outline: 2px solid rgb(255 214 150); outline-offset: 2px; }
 
@@ -746,6 +746,9 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
     .theme-card[data-theme-id="auto"] .theme-preview { flex: 0 0 34%; }
     .foot { text-wrap: balance; }
     .foot a { white-space: nowrap; }
+    html[data-fx="on"] [data-glass="button"] { --glass-shine: .5; --glass-rim: 1; --glass-glow: .1; --glass-rainbow: 1.4; --glass-blur: 2; --glass-shade: .1; }
+    html[data-fx="on"] .download-app-trigger[data-glass] { --glass-tint: rgb(var(--accent) / .12); border-color: rgb(var(--accent) / .18); }
+    html[data-fx="on"] .icon-btn[data-glass], html[data-fx="on"] .swap[data-glass], html[data-fx="on"] .btn-ghost[data-glass] { border-color: transparent; }
   </style>
 </head>
 <body>
@@ -828,11 +831,11 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
           <h1 class="group">
             <button id="change-group-btn" type="button" class="group-btn" aria-haspopup="dialog" title="Сменить группу">
               <span id="group-title">мКСК25-2</span>
-              <span class="swap"><svg class="ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h12m0 0l-3-3m3 3l-3 3M17 17H5m0 0l3-3m-3 3l3 3"/></svg>Сменить</span>
+              <span class="swap" data-lg="button"><svg class="ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h12m0 0l-3-3m3 3l-3 3M17 17H5m0 0l3-3m-3 3l3 3"/></svg>Сменить</span>
             </button>
           </h1>
         </div>
-        <button id="settings-btn" type="button" class="icon-btn" aria-label="Настройки" aria-haspopup="dialog">
+        <button id="settings-btn" data-lg="button" type="button" class="icon-btn" aria-label="Настройки" aria-haspopup="dialog">
           <svg class="ico" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.826a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
         <div id="week-status" class="status"><span class="pulse"></span><span id="week-status-text">Текущая неделя: …</span></div>
@@ -846,7 +849,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
 
       <nav id="days-nav" class="days surface" aria-label="Дни недели"></nav>
 
-      <button id="download-app-trigger" class="download-app-trigger" type="button" aria-haspopup="dialog" aria-controls="download-app-overlay">
+      <button id="download-app-trigger" data-lg="button" class="download-app-trigger" type="button" aria-haspopup="dialog" aria-controls="download-app-overlay">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
         <span>Скачать приложение</span>
       </button>
@@ -861,7 +864,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
         </div>
         <div class="dayhead-r">
           <span id="pairs-count" class="count">0 пар</span>
-          <button id="today-btn" type="button" class="today-btn hidden"></button>
+          <button id="today-btn" data-lg="button" type="button" class="today-btn hidden"></button>
         </div>
       </section>
 
@@ -883,7 +886,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
           <p class="download-panel-eyebrow">Расписание всегда под рукой</p>
           <h2 id="download-app-title">Скачать приложение</h2>
         </div>
-        <button class="download-close" type="button" aria-label="Закрыть меню" data-download-close>
+        <button data-lg="button" class="download-close" type="button" aria-label="Закрыть меню" data-download-close>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </div>
@@ -952,7 +955,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       <div class="grabber"></div>
       <div class="sheet-head">
         <h2 id="settings-title">Настройки</h2>
-        <button id="settings-close" type="button" class="icon-btn" aria-label="Закрыть">
+        <button id="settings-close" data-lg="button" type="button" class="icon-btn" aria-label="Закрыть">
           <svg class="ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
@@ -1033,13 +1036,13 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
           <div class="row">
             <div class="row-text"><div class="row-title">Моя группа</div><p id="settings-group-name" class="row-desc">—</p></div>
           </div>
-          <button id="settings-change-group" type="button" class="btn btn-primary">Заменить мою группу</button>
+          <button id="settings-change-group" data-lg="button" type="button" class="btn btn-primary">Заменить мою группу</button>
         </div>
       </section>
 
       <section class="set-group">
         <h3>Поддержка</h3>
-        <a id="support-btn" href="https://t.me/mark_binon" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <a id="support-btn" data-lg="button" href="https://t.me/mark_binon" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <svg class="ico" style="width:1.25rem;height:1.25rem" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Написать в поддержку
         </a>
@@ -1048,7 +1051,7 @@ a.download-option:hover { transform:translateY(-2px); border-color:rgba(34,197,9
       </section>
 
       <section class="set-group">
-        <button id="settings-reset" type="button" class="btn btn-ghost">Сбросить настройки</button>
+        <button id="settings-reset" data-lg="button" type="button" class="btn btn-ghost">Сбросить настройки</button>
       </section>
     </div>
   </div>
@@ -4129,11 +4132,41 @@ const SCHEDULE_KSK_24_3 = {
     }
     function saveSettings() { try { localStorage.setItem('ksk-settings', JSON.stringify(settings)); } catch (e) {} }
 
+    let glassLoading = false;
+
+    function markGlass() {
+      document.querySelectorAll('[data-lg]').forEach((el) => {
+        if (el.getAttribute('data-glass') !== el.dataset.lg) el.setAttribute('data-glass', el.dataset.lg);
+      });
+    }
+
+    function syncGlass() {
+      if (!settings.glass) {
+        document.querySelectorAll('[data-lg]').forEach((el) => el.removeAttribute('data-glass'));
+        return;
+      }
+      if (window.LiquidGlass) { markGlass(); return; }
+      if (glassLoading) return;
+      glassLoading = true;
+      const load = () => {
+        const script = document.createElement('script');
+        script.src = 'liquid-glass.min.js';
+        script.async = true;
+        script.onload = markGlass;
+        script.onerror = () => { glassLoading = false; };
+        document.head.appendChild(script);
+      };
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+      if (document.readyState === 'complete') idle(load);
+      else window.addEventListener('load', () => idle(load), { once: true });
+    }
+
     function applySettings() {
       const root = document.documentElement;
       const t = THEMES.find((x) => x.id === resolveTheme(settings.theme)) || THEMES[1];
       root.dataset.theme = t.id;
-      root.dataset.glass = settings.glass ? 'on' : 'off';
+      root.dataset.fx = settings.glass ? 'on' : 'off';
+      syncGlass();
       root.dataset.fs = settings.fontSize;
       root.dataset.motion = settings.motion ? 'on' : 'off';
       root.dataset.intro = settings.intro ? 'on' : 'off';
